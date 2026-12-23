@@ -71,16 +71,16 @@ Measured on December 23 with `bench/device-mcp/timing.mjs`. Median of 5 MCP tool
 | --- | --- |
 | `tap` | 0.07 s |
 | `type_text`, 1 character, field focused and idle | 1.1 s |
-| `fill`, empty text on an empty field | 2.3 s |
-| `fill`, 16 characters | 3.9 to 4.0 s |
+| `fill`, empty text on an empty field | 2.2 s |
+| `fill`, 16 characters | 4.0 s |
 
 | Pause after the tap that focuses the field | `type_text` | Pause + call |
 | --- | --- | --- |
-| 0 s | 3.35 s | 3.35 s |
-| 0.5 s | 2.89 s | 3.39 s |
-| 1 s | 2.34 s | 3.34 s |
+| 0 s | 3.40 s | 3.40 s |
+| 0.5 s | 2.81 s | 3.31 s |
+| 1 s | 2.33 s | 3.33 s |
 | 2 s | 1.75 s | 3.75 s |
-| 4 s | 1.09 s | 5.09 s |
+| 4 s | 1.07 s | 5.07 s |
 
 ## Limits
 
