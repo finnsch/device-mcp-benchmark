@@ -1,0 +1,493 @@
+{
+ "generatedAt": "2026-12-22T17:15:21.878Z",
+ "tokenMethod": "characters / 4 (no ANTHROPIC_API_KEY was set)",
+ "imageRule": "width * height / 750 after scaling to at most 2576 px on the long edge and about 4784 tokens",
+ "tools": [
+  {
+   "tool": "simulator-use",
+   "label": null,
+   "condition": {
+    "deviceHubAsked": false,
+    "deviceHubRunning": false,
+    "simulator": "headless (simctl boot, no Device Hub)"
+   },
+   "name": "simulator-use",
+   "mac": null,
+   "interface": "mcp",
+   "version": "0.19.9",
+   "fatal": null,
+   "notes": [],
+   "toolList": {
+    "count": 12,
+    "definitionsTokens": 2169,
+    "instructionsTokens": 380,
+    "totalTokens": 2549,
+    "startToListMs": 83.2
+   },
+   "cold": {
+    "setupMs": 224.5,
+    "setupOk": true,
+    "setupError": null,
+    "firstReadMs": 1227,
+    "firstReadOk": true,
+    "firstReadError": null
+   },
+   "read": {
+    "n": 20,
+    "ok": 20,
+    "medianMs": 69.1,
+    "p90Ms": 70.8,
+    "minMs": 67.5,
+    "maxMs": 282.5,
+    "medianTokens": 72,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 1,
+    "medianChars": 287,
+    "errors": {}
+   },
+   "tap": {
+    "n": 20,
+    "ok": 20,
+    "medianMs": 371.7,
+    "p90Ms": 654.6,
+    "minMs": 344.3,
+    "maxMs": 661.3,
+    "medianTokens": 17,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 1,
+    "medianChars": 65,
+    "reportsChange": 20,
+    "returnsImage": 0,
+    "errors": {}
+   },
+   "type": {
+    "n": 10,
+    "ok": 10,
+    "medianMs": 648.8,
+    "p90Ms": 663,
+    "minMs": 627.4,
+    "maxMs": 1268.8,
+    "medianTokens": 14,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 1,
+    "medianChars": 55,
+    "errors": {}
+   },
+   "flow": {
+    "n": 10,
+    "ok": 10,
+    "medianMs": 2108.9,
+    "p90Ms": 2452,
+    "minMs": 1904,
+    "maxMs": 2767.2,
+    "medianTokens": 194,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 5,
+    "medianChars": 765,
+    "errors": {}
+   },
+   "flowBatch": {
+    "n": 10,
+    "ok": 10,
+    "medianMs": 1415.7,
+    "p90Ms": 1873.7,
+    "minMs": 1267.7,
+    "maxMs": 1906.4,
+    "medianTokens": 179,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 3,
+    "medianChars": 712,
+    "errors": {}
+   },
+   "environment": {
+    "date": "2026-12-22T16:17:33.710Z",
+    "macos": "27.3 (26C62)",
+    "hardware": {
+     "model": "Mac17,8",
+     "cpu": "Apple M5 Pro",
+     "cores": 18,
+     "memoryGB": 48
+    },
+    "xcode": "Xcode 27.3, Build version 27C47",
+    "node": "v26.15.1",
+    "simulator": {
+     "udid": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+     "name": "Bench iPhone 17 Pro",
+     "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+     "runtime": "iOS 27.3 (24C64)"
+    }
+   },
+   "startedAt": "2026-12-22T16:17:03.773Z",
+   "finishedAt": "2026-12-22T16:20:20.804Z"
+  },
+  {
+   "tool": "rocketsim",
+   "label": null,
+   "condition": {
+    "deviceHubAsked": false,
+    "deviceHubRunning": false,
+    "simulator": "headless (simctl boot, no Device Hub)"
+   },
+   "name": "RocketSim",
+   "mac": null,
+   "interface": "cli",
+   "version": "17.0.0 (346)",
+   "fatal": null,
+   "notes": [
+    "RocketSim has no MCP server: each step is one `rocketsim` process talking to the running RocketSim app, timed from spawn to exit; its output is what the agent reads.",
+    "Targets are chosen by accessibility identifier with `--screen latest`, as the bundled skill advises; a batch is `rocketsim do --step ...`.",
+    "After each app relaunch the harness's untimed reset also runs `rocketsim wait element`, because the first seconds after a launch read as an empty screen."
+   ],
+   "toolList": {
+    "count": 0,
+    "definitionsTokens": 0,
+    "instructionsTokens": 0,
+    "totalTokens": 0,
+    "note": "command line, no MCP server"
+   },
+   "cold": {
+    "setupMs": 0,
+    "setupOk": true,
+    "setupError": null,
+    "firstReadMs": 205.4,
+    "firstReadOk": true,
+    "firstReadError": null
+   },
+   "read": {
+    "n": 20,
+    "ok": 20,
+    "medianMs": 26,
+    "p90Ms": 31.3,
+    "minMs": 24.3,
+    "maxMs": 36,
+    "medianTokens": 50,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 1,
+    "medianChars": 200,
+    "errors": {}
+   },
+   "tap": {
+    "n": 20,
+    "ok": 20,
+    "medianMs": 305.8,
+    "p90Ms": 359,
+    "minMs": 290.5,
+    "maxMs": 361.7,
+    "medianTokens": 13,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 1,
+    "medianChars": 50,
+    "reportsChange": 20,
+    "returnsImage": 0,
+    "errors": {}
+   },
+   "type": {
+    "n": 10,
+    "ok": 10,
+    "medianMs": 1250,
+    "p90Ms": 1310.7,
+    "minMs": 1225.9,
+    "maxMs": 1399.5,
+    "medianTokens": 12,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 1,
+    "medianChars": 46,
+    "errors": {}
+   },
+   "flow": {
+    "n": 10,
+    "ok": 10,
+    "medianMs": 2362.1,
+    "p90Ms": 2404.1,
+    "minMs": 2311,
+    "maxMs": 2415.7,
+    "medianTokens": 161,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 5,
+    "medianChars": 634,
+    "errors": {}
+   },
+   "flowBatch": {
+    "n": 10,
+    "ok": 10,
+    "medianMs": 2144.4,
+    "p90Ms": 2277.7,
+    "minMs": 2066.2,
+    "maxMs": 2834.8,
+    "medianTokens": 160,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 3,
+    "medianChars": 635,
+    "errors": {}
+   },
+   "environment": {
+    "date": "2026-12-22T16:11:45.041Z",
+    "macos": "27.3 (26C62)",
+    "hardware": {
+     "model": "Mac17,8",
+     "cpu": "Apple M5 Pro",
+     "cores": 18,
+     "memoryGB": 48
+    },
+    "xcode": "Xcode 27.3, Build version 27C47",
+    "node": "v26.15.1",
+    "simulator": {
+     "udid": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+     "name": "Bench iPhone 17 Pro",
+     "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+     "runtime": "iOS 27.3 (24C64)"
+    }
+   },
+   "startedAt": "2026-12-22T16:11:13.917Z",
+   "finishedAt": "2026-12-22T16:16:48.464Z"
+  },
+  {
+   "tool": "xcode-mcp",
+   "label": null,
+   "condition": {
+    "deviceHubAsked": false,
+    "deviceHubRunning": false,
+    "simulator": "headless (simctl boot, no Device Hub)"
+   },
+   "name": "Xcode MCP",
+   "mac": null,
+   "interface": "mcp",
+   "version": "Xcode 27.3, Build version 27C47",
+   "fatal": null,
+   "notes": [
+    "Xcode's DeviceInteractionSynthesize answers with file paths; each step counts the UI hierarchy file the agent opens (as Xcode's device-interaction skill says to), not the screenshot.",
+    "Its session start tells the agent to hand interactions to a subagent with Xcode's device-interaction skill; the harness makes the same calls itself."
+   ],
+   "toolList": {
+    "count": 51,
+    "definitionsTokens": 21798,
+    "instructionsTokens": 88,
+    "totalTokens": 21886,
+    "startToListMs": 2153.4
+   },
+   "cold": {
+    "setupMs": 14,
+    "setupOk": true,
+    "setupError": null,
+    "firstReadMs": 326.8,
+    "firstReadOk": true,
+    "firstReadError": null
+   },
+   "read": {
+    "n": 20,
+    "ok": 20,
+    "medianMs": 89.4,
+    "p90Ms": 90,
+    "minMs": 86.6,
+    "maxMs": 91.1,
+    "medianTokens": 2398,
+    "medianImageTokens": 0,
+    "medianFileTokens": 2200,
+    "callsPerOp": 1,
+    "medianChars": 9587,
+    "errors": {}
+   },
+   "tap": {
+    "n": 20,
+    "ok": 20,
+    "medianMs": 771.8,
+    "p90Ms": 787.7,
+    "minMs": 651.6,
+    "maxMs": 791.1,
+    "medianTokens": 2414,
+    "medianImageTokens": 0,
+    "medianFileTokens": 2216,
+    "callsPerOp": 1,
+    "medianChars": 9652,
+    "reportsChange": 20,
+    "returnsImage": 0,
+    "errors": {}
+   },
+   "type": {
+    "n": 10,
+    "ok": 10,
+    "medianMs": 1176,
+    "p90Ms": 1245.3,
+    "minMs": 1113.7,
+    "maxMs": 1414.7,
+    "medianTokens": 2579,
+    "medianImageTokens": 0,
+    "medianFileTokens": 2381,
+    "callsPerOp": 1,
+    "medianChars": 10313,
+    "errors": {}
+   },
+   "flow": {
+    "n": 10,
+    "ok": 10,
+    "medianMs": 3238.9,
+    "p90Ms": 3640.5,
+    "minMs": 3102.4,
+    "maxMs": 3738.1,
+    "medianTokens": 12732,
+    "medianImageTokens": 0,
+    "medianFileTokens": 11742,
+    "callsPerOp": 5,
+    "medianChars": 50911,
+    "errors": {}
+   },
+   "flowBatch": null,
+   "environment": {
+    "date": "2026-12-22T16:00:28.669Z",
+    "macos": "27.3 (26C62)",
+    "hardware": {
+     "model": "Mac17,8",
+     "cpu": "Apple M5 Pro",
+     "cores": 18,
+     "memoryGB": 48
+    },
+    "xcode": "Xcode 27.3, Build version 27C47",
+    "node": "v26.15.1",
+    "simulator": {
+     "udid": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+     "name": "Bench iPhone 17 Pro",
+     "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+     "runtime": "iOS 27.3 (24C64)"
+    }
+   },
+   "startedAt": "2026-12-22T15:59:54.163Z",
+   "finishedAt": "2026-12-22T16:03:06.041Z"
+  },
+  {
+   "tool": "device-mcp",
+   "label": null,
+   "condition": {
+    "deviceHubAsked": false,
+    "deviceHubRunning": false,
+    "simulator": "headless (simctl boot, no Device Hub)"
+   },
+   "name": "Device MCP",
+   "mac": null,
+   "interface": "mcp",
+   "version": "1.16.0",
+   "fatal": null,
+   "notes": [
+    "Device MCP.app runs next to its stdio server and mirrors the Simulator while the benchmark runs.",
+    "Reads use list_elements with view=all; the final read always uses the full tree.",
+    "Actions ask for then=changes, so their answers include what changed on screen."
+   ],
+   "toolList": {
+    "count": 82,
+    "definitionsTokens": 14242,
+    "instructionsTokens": 2485,
+    "totalTokens": 16727,
+    "startToListMs": 115.8
+   },
+   "cold": {
+    "setupMs": 1878,
+    "setupOk": true,
+    "setupError": null,
+    "firstReadMs": 219.9,
+    "firstReadOk": true,
+    "firstReadError": null
+   },
+   "read": {
+    "n": 20,
+    "ok": 20,
+    "medianMs": 5.7,
+    "p90Ms": 8.6,
+    "minMs": 3.7,
+    "maxMs": 153.9,
+    "medianTokens": 153,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 1,
+    "medianChars": 611,
+    "errors": {}
+   },
+   "tap": {
+    "n": 20,
+    "ok": 20,
+    "medianMs": 1129,
+    "p90Ms": 1161.3,
+    "minMs": 1092.1,
+    "maxMs": 1306.7,
+    "medianTokens": 52,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 1,
+    "medianChars": 206,
+    "reportsChange": 20,
+    "returnsImage": 0,
+    "errors": {}
+   },
+   "type": {
+    "n": 10,
+    "ok": 10,
+    "medianMs": 4930.1,
+    "p90Ms": 4980.7,
+    "minMs": 3894.4,
+    "maxMs": 5671.6,
+    "medianTokens": 106,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 1,
+    "medianChars": 421,
+    "errors": {}
+   },
+   "flow": {
+    "n": 10,
+    "ok": 10,
+    "medianMs": 10684.8,
+    "p90Ms": 12078.5,
+    "minMs": 9475.4,
+    "maxMs": 13668.9,
+    "medianTokens": 653,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 5,
+    "medianChars": 2599,
+    "errors": {}
+   },
+   "flowBatch": {
+    "n": 10,
+    "ok": 10,
+    "medianMs": 10235.8,
+    "p90Ms": 10914.7,
+    "minMs": 8506.7,
+    "maxMs": 11567.4,
+    "medianTokens": 585,
+    "medianImageTokens": 0,
+    "medianFileTokens": 0,
+    "callsPerOp": 3,
+    "medianChars": 2335,
+    "errors": {}
+   },
+   "environment": {
+    "date": "2026-12-22T16:03:49.334Z",
+    "macos": "27.3 (26C62)",
+    "hardware": {
+     "model": "Mac17,8",
+     "cpu": "Apple M5 Pro",
+     "cores": 18,
+     "memoryGB": 48
+    },
+    "xcode": "Xcode 27.3, Build version 27C47",
+    "node": "v26.15.1",
+    "simulator": {
+     "udid": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+     "name": "Bench iPhone 17 Pro",
+     "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+     "runtime": "iOS 27.3 (24C64)"
+    }
+   },
+   "startedAt": "2026-12-22T16:03:22.119Z",
+   "finishedAt": "2026-12-22T16:10:34.501Z"
+  }
+ ]
+}

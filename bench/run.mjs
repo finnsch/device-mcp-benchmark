@@ -93,7 +93,7 @@ const say = (op) => log(`${op.op}${op.i !== undefined ? ` #${op.i}` : ""}: ${op.
 
 // Nothing of another tool may still run: their servers, daemons and helpers (paths under $BENCH_TOOLS, or names).
 const LEFTOVERS = ["bench-tools/bin/", "bench-tools/lib/node_modules/", "bench-tools/maestro/", "maestro.cli", "mobilecli", "devicekit", "AgentDeviceRunner", "simulator-server", "ax-service", "simulator-use-engine", "mcpbridge", "axe describe-ui", "axe tap", "axe type", "axe batch", "hid-broker", "idb_companion", "uv/tools/fb-idb"];
-const stale = killMatching(LEFTOVERS);
+const stale = killMatching(process.env.BENCH_KEEP_MCPBRIDGE ? LEFTOVERS.filter((p) => p !== "mcpbridge") : LEFTOVERS); // local, probes only
 if (stale.length) log(`killed ${stale.length} leftover processes: ${stale.join(" | ").slice(0, 600)}`);
 if (adapter.prepare) adapter.prepare(ctx);
 // Device Hub (Xcode 27's Simulator app): open only for a --devicehub run, closed otherwise. It is closed before the
@@ -251,7 +251,7 @@ try {
   if (ctx.mcp) await ctx.mcp.close();
   appLog.stop();
   await sleep(1000);
-  results.leftoversKilled = killMatching([...LEFTOVERS, ...(adapter.cleanup ?? [])]);
+  results.leftoversKilled = killMatching([...LEFTOVERS, ...(adapter.cleanup ?? [])].filter((p) => !(process.env.BENCH_KEEP_MCPBRIDGE && p === "mcpbridge")));
   results.finishedAt = new Date().toISOString();
   results.mcpNotifications = ctx.mcp?.notifications.length ?? 0;
   results.strayStdout = ctx.mcp?.strayStdout.slice(0, 20) ?? [];

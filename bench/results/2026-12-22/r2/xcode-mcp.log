@@ -1,0 +1,68 @@
+[xcode-mcp] rebooting the Simulator
+[xcode-mcp] condition {"deviceHubAsked":false,"deviceHubRunning":false,"simulator":"headless (simctl boot, no Device Hub)"}
+[xcode-mcp] version Xcode 27.3, Build version 27C47
+[xcode-mcp] server: 51 tools, 87192 chars of definitions, 349 chars of instructions
+[xcode-mcp] setup: ok 18 ms, 205 tok
+[xcode-mcp] warmup: ok 323 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #0: ok 108 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #1: ok 101 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #2: ok 86 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #3: ok 88 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #4: ok 86 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #5: ok 86 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #6: ok 87 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #7: ok 86 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #8: ok 122 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #9: ok 103 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #10: ok 99 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #11: ok 88 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #12: ok 89 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #13: ok 88 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #14: ok 88 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #15: ok 88 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #16: ok 87 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #17: ok 90 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #18: ok 86 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] read #19: ok 89 ms, 2398 tok {"sawSignIn":true,"sawEmail":true}
+[xcode-mcp] tap #0: ok 804 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #1: ok 700 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #2: ok 696 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #3: ok 688 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #4: ok 795 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #5: ok 775 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #6: ok 727 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #7: ok 777 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #8: ok 649 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #9: ok 646 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #10: ok 933 ms, 2402 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #11: ok 682 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #12: ok 714 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #13: ok 780 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #14: ok 676 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #15: ok 783 ms, 2402 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #16: ok 691 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #17: ok 790 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #18: ok 828 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] tap #19: ok 684 ms, 2414 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[xcode-mcp] type #0: ok 1525 ms, 2567 tok {"fieldShowsText":true}
+[xcode-mcp] type #1: ok 1131 ms, 2580 tok {"fieldShowsText":true}
+[xcode-mcp] type #2: ok 1136 ms, 2580 tok {"fieldShowsText":true}
+[xcode-mcp] type #3: ok 1199 ms, 2580 tok {"fieldShowsText":true}
+[xcode-mcp] type #4: ok 1138 ms, 2580 tok {"fieldShowsText":true}
+[xcode-mcp] type #5: ok 1207 ms, 2580 tok {"fieldShowsText":true}
+[xcode-mcp] type #6: ok 1192 ms, 2580 tok {"fieldShowsText":true}
+[xcode-mcp] type #7: ok 1135 ms, 2580 tok {"fieldShowsText":true}
+[xcode-mcp] type #8: ok 1112 ms, 2580 tok {"fieldShowsText":true}
+[xcode-mcp] type #9: ok 1140 ms, 2580 tok {"fieldShowsText":true}
+[xcode-mcp] flow #0: ok 3435 ms, 12736 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[xcode-mcp] flow #1: ok 3221 ms, 12736 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[xcode-mcp] flow #2: ok 3353 ms, 12736 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[xcode-mcp] flow #3: ok 3328 ms, 12736 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[xcode-mcp] flow #4: ok 3759 ms, 12736 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[xcode-mcp] flow #5: ok 3224 ms, 12736 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[xcode-mcp] flow #6: ok 3335 ms, 12736 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[xcode-mcp] flow #7: ok 3294 ms, 12736 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[xcode-mcp] flow #8: ok 3637 ms, 12736 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[xcode-mcp] flow #9: ok 3299 ms, 12736 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[xcode-mcp] quick {"warmup":{"n":1,"ok":1,"medianMs":322.747041,"p90Ms":322.747041,"medianTokens":2398},"read":{"n":20,"ok":20,"medianMs":87.920146,"p90Ms":102.885917,"medianTokens":2398},"tap":{"n":20,"ok":20,"medianMs":720.6145625,"p90Ms":803.828833,"medianTokens":2414},"type":{"n":10,"ok":10,"medianMs":1139.4515835,"p90Ms":1206.729,"medianTokens":2580},"flow":{"n":10,"ok":10,"medianMs":3331.7066255,"p90Ms":3637.3244999999997,"medianTokens":12736},"flowBatch":{"n":0,"ok":0,"medianMs":null,"p90Ms":null,"medianTokens":null}}
+[xcode-mcp] wrote bench/results/2026-12-22/r2/xcode-mcp.json

@@ -1,0 +1,4968 @@
+{
+ "tool": "device-mcp",
+ "label": null,
+ "name": "Device MCP",
+ "interface": "mcp",
+ "startedAt": "2026-12-22T17:26:52.214Z",
+ "counts": {
+  "reads": 20,
+  "taps": 20,
+  "types": 10,
+  "flows": 10
+ },
+ "notes": [
+  "Device MCP.app runs next to its stdio server and mirrors the Simulator while the benchmark runs.",
+  "Reads use list_elements with view=all; the final read always uses the full tree.",
+  "Actions do not ask for then=changes."
+ ],
+ "ops": [
+  {
+   "op": "setup",
+   "ok": true,
+   "error": null,
+   "wallMs": 980.584958,
+   "ms": 979.953084,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "select_device",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 677.14175,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Selected Bench iPhone 17 Pro (191A1232-A829-476D-8E4A-E5CF184E2AA3).",
+     "chars": 68,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 302.811334,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 164
+  },
+  {
+   "op": "warmup",
+   "ok": true,
+   "error": null,
+   "wallMs": 193.868,
+   "ms": 193.277458,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 193.277458,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 0,
+   "ok": true,
+   "error": null,
+   "wallMs": 154.184042,
+   "ms": 153.964417,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 153.964417,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 1,
+   "ok": true,
+   "error": null,
+   "wallMs": 7.044208,
+   "ms": 6.882834,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 6.882834,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 2,
+   "ok": true,
+   "error": null,
+   "wallMs": 6.600875,
+   "ms": 6.421208,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 6.421208,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 3,
+   "ok": true,
+   "error": null,
+   "wallMs": 7.405208,
+   "ms": 7.239542,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 7.239542,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 4,
+   "ok": true,
+   "error": null,
+   "wallMs": 7.368833,
+   "ms": 7.211917,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 7.211917,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 5,
+   "ok": true,
+   "error": null,
+   "wallMs": 6.865166,
+   "ms": 6.729458,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 6.729458,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 6,
+   "ok": true,
+   "error": null,
+   "wallMs": 6.908,
+   "ms": 6.758208,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 6.758208,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 7,
+   "ok": true,
+   "error": null,
+   "wallMs": 7.12875,
+   "ms": 6.985542,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 6.985542,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 8,
+   "ok": true,
+   "error": null,
+   "wallMs": 6.593334,
+   "ms": 6.4755,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 6.4755,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 9,
+   "ok": true,
+   "error": null,
+   "wallMs": 6.028375,
+   "ms": 5.928791,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 5.928791,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 10,
+   "ok": true,
+   "error": null,
+   "wallMs": 5.818958,
+   "ms": 5.717541,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 5.717541,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 11,
+   "ok": true,
+   "error": null,
+   "wallMs": 5.468042,
+   "ms": 5.377542,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 5.377542,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 12,
+   "ok": true,
+   "error": null,
+   "wallMs": 6.73675,
+   "ms": 6.578417,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 6.578417,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 13,
+   "ok": true,
+   "error": null,
+   "wallMs": 5.078916,
+   "ms": 4.936416,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 4.936416,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 14,
+   "ok": true,
+   "error": null,
+   "wallMs": 6.080667,
+   "ms": 5.988959,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 5.988959,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 15,
+   "ok": true,
+   "error": null,
+   "wallMs": 4.499708,
+   "ms": 4.365167,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 4.365167,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 16,
+   "ok": true,
+   "error": null,
+   "wallMs": 4.599833,
+   "ms": 4.494792,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 4.494792,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 17,
+   "ok": true,
+   "error": null,
+   "wallMs": 4.171708,
+   "ms": 4.035125,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 4.035125,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 18,
+   "ok": true,
+   "error": null,
+   "wallMs": 4.34875,
+   "ms": 4.251,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 4.251,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 19,
+   "ok": true,
+   "error": null,
+   "wallMs": 6.201875,
+   "ms": 6.048583,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 6.048583,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 3a218c93\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" id=person selected (111,795,94,54)\n    e11 Button \"Items\" id=list.bullet (197,795,94,54)",
+     "chars": 611,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 153,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "tap",
+   "i": 0,
+   "ok": true,
+   "error": null,
+   "wallMs": 208.344792,
+   "ms": 207.93425,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 207.93425,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 226.974083,
+    "ms": 226.821417,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 226.821417,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 1,
+   "ok": true,
+   "error": null,
+   "wallMs": 383.33125,
+   "ms": 383.174459,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 383.174459,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 837.925375,
+    "ms": 837.764708,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 837.764708,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 2,
+   "ok": true,
+   "error": null,
+   "wallMs": 324.161375,
+   "ms": 324.023916,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 324.023916,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 842.0095,
+    "ms": 841.874875,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 841.874875,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 3,
+   "ok": true,
+   "error": null,
+   "wallMs": 367.56275,
+   "ms": 367.432,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 367.432,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 894.701042,
+    "ms": 894.47225,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 894.47225,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 4,
+   "ok": true,
+   "error": null,
+   "wallMs": 403.687625,
+   "ms": 403.572333,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 403.572333,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 851.006334,
+    "ms": 850.857542,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 850.857542,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 5,
+   "ok": true,
+   "error": null,
+   "wallMs": 323.6665,
+   "ms": 323.525958,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 323.525958,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 879.2545,
+    "ms": 879.151709,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 879.151709,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 6,
+   "ok": true,
+   "error": null,
+   "wallMs": 408.172042,
+   "ms": 408.045167,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 408.045167,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 855.812375,
+    "ms": 855.667625,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 855.667625,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 7,
+   "ok": true,
+   "error": null,
+   "wallMs": 398.232041,
+   "ms": 398.092041,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 398.092041,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 916.544667,
+    "ms": 916.324125,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 916.324125,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 8,
+   "ok": true,
+   "error": null,
+   "wallMs": 393.365667,
+   "ms": 393.244042,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 393.244042,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 856.884667,
+    "ms": 856.765,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 856.765,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 9,
+   "ok": true,
+   "error": null,
+   "wallMs": 399.977792,
+   "ms": 399.825875,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 399.825875,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 853.043125,
+    "ms": 852.909542,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 852.909542,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 10,
+   "ok": true,
+   "error": null,
+   "wallMs": 373.266709,
+   "ms": 373.149792,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 373.149792,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 867.648334,
+    "ms": 867.5135,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 867.5135,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 11,
+   "ok": true,
+   "error": null,
+   "wallMs": 381.380583,
+   "ms": 381.261375,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 381.261375,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 853.627167,
+    "ms": 853.498625,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 853.498625,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 12,
+   "ok": true,
+   "error": null,
+   "wallMs": 395.282042,
+   "ms": 395.159708,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 395.159708,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 884.141291,
+    "ms": 884.035083,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 884.035083,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 13,
+   "ok": true,
+   "error": null,
+   "wallMs": 419.175583,
+   "ms": 419.060917,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 419.060917,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 836.715833,
+    "ms": 836.599292,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 836.599292,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 14,
+   "ok": true,
+   "error": null,
+   "wallMs": 395.998459,
+   "ms": 395.884709,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 395.884709,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 850.269667,
+    "ms": 850.145,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 850.145,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 15,
+   "ok": true,
+   "error": null,
+   "wallMs": 421.097584,
+   "ms": 420.965917,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 420.965917,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 892.442709,
+    "ms": 892.26875,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 892.26875,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 16,
+   "ok": true,
+   "error": null,
+   "wallMs": 383.491042,
+   "ms": 383.403917,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 383.403917,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 885.783125,
+    "ms": 885.664708,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 885.664708,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 17,
+   "ok": true,
+   "error": null,
+   "wallMs": 265.04425,
+   "ms": 264.921375,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 264.921375,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 891.179833,
+    "ms": 891.005916,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 891.005916,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 18,
+   "ok": true,
+   "error": null,
+   "wallMs": 440.864791,
+   "ms": 440.784958,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 440.784958,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 867.641583,
+    "ms": 867.440917,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 867.440917,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 19,
+   "ok": true,
+   "error": null,
+   "wallMs": 356.858375,
+   "ms": 356.716083,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 356.716083,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 11,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 862.132041,
+    "ms": 862.039083,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 862.039083,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": false,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "type",
+   "i": 0,
+   "ok": true,
+   "error": null,
+   "wallMs": 4154.336167,
+   "ms": 4154.068791,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 4154.068791,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 15,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 859.9565,
+    "ms": 859.803958,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 859.803958,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 980.581834,
+    "ms": 980.326,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 980.326,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 980d02c4\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email focused (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (28 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,49,54)\n  e39 Key \"Emoji\" id=emoji (54,759,49,54)\n  e40 Key \"space\" (103,759,99,54)\n  e43 Key \"return\" id=Return (301,759,99,54)\n  e44 Other\n  e45 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)\n  e46 Button \"Dictate\" id=dictation (325,805,68,69)",
+      "chars": 1050,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 263,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 1,
+   "ok": true,
+   "error": null,
+   "wallMs": 3931.9535,
+   "ms": 3931.81975,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3931.81975,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 15,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 208.646042,
+    "ms": 208.544792,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 208.544792,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 1028.648292,
+    "ms": 1028.427166,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 1028.427166,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 980d02c4\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email focused (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (28 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,49,54)\n  e39 Key \"Emoji\" id=emoji (54,759,49,54)\n  e40 Key \"space\" (103,759,99,54)\n  e43 Key \"return\" id=Return (301,759,99,54)\n  e44 Other\n  e45 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)\n  e46 Button \"Dictate\" id=dictation (325,805,68,69)",
+      "chars": 1050,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 263,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 2,
+   "ok": true,
+   "error": null,
+   "wallMs": 3952.126167,
+   "ms": 3951.964875,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3951.964875,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 15,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 224.39925,
+    "ms": 224.271833,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 224.271833,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 1046.417333,
+    "ms": 1046.204625,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 1046.204625,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 980d02c4\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email focused (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (28 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,49,54)\n  e39 Key \"Emoji\" id=emoji (54,759,49,54)\n  e40 Key \"space\" (103,759,99,54)\n  e43 Key \"return\" id=Return (301,759,99,54)\n  e44 Other\n  e45 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)\n  e46 Button \"Dictate\" id=dictation (325,805,68,69)",
+      "chars": 1050,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 263,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 3,
+   "ok": true,
+   "error": null,
+   "wallMs": 3913.212292,
+   "ms": 3913.0795,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3913.0795,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 15,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 198.664125,
+    "ms": 198.519125,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 198.519125,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 1041.229,
+    "ms": 1041.04225,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 1041.04225,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 980d02c4\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email focused (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (28 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,49,54)\n  e39 Key \"Emoji\" id=emoji (54,759,49,54)\n  e40 Key \"space\" (103,759,99,54)\n  e43 Key \"return\" id=Return (301,759,99,54)\n  e44 Other\n  e45 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)\n  e46 Button \"Dictate\" id=dictation (325,805,68,69)",
+      "chars": 1050,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 263,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 4,
+   "ok": true,
+   "error": null,
+   "wallMs": 3934.091792,
+   "ms": 3933.961375,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3933.961375,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 15,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 198.181375,
+    "ms": 198.071125,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 198.071125,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 5.109166,
+    "ms": 4.955959,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 4.955959,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 980d02c4\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email focused (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (28 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,49,54)\n  e39 Key \"Emoji\" id=emoji (54,759,49,54)\n  e40 Key \"space\" (103,759,99,54)\n  e43 Key \"return\" id=Return (301,759,99,54)\n  e44 Other\n  e45 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)\n  e46 Button \"Dictate\" id=dictation (325,805,68,69)",
+      "chars": 1050,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 263,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 5,
+   "ok": true,
+   "error": null,
+   "wallMs": 3958.740625,
+   "ms": 3958.629084,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3958.629084,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 15,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 784.702084,
+    "ms": 784.584916,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 784.584916,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 1038.708041,
+    "ms": 1038.545584,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 1038.545584,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 980d02c4\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email focused (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (28 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,49,54)\n  e39 Key \"Emoji\" id=emoji (54,759,49,54)\n  e40 Key \"space\" (103,759,99,54)\n  e43 Key \"return\" id=Return (301,759,99,54)\n  e44 Other\n  e45 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)\n  e46 Button \"Dictate\" id=dictation (325,805,68,69)",
+      "chars": 1050,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 263,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 6,
+   "ok": true,
+   "error": null,
+   "wallMs": 3964.15975,
+   "ms": 3964.032583,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3964.032583,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 15,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 217.67975,
+    "ms": 217.568834,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 217.568834,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 1033.098375,
+    "ms": 1032.925125,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 1032.925125,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 980d02c4\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email focused (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (28 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,49,54)\n  e39 Key \"Emoji\" id=emoji (54,759,49,54)\n  e40 Key \"space\" (103,759,99,54)\n  e43 Key \"return\" id=Return (301,759,99,54)\n  e44 Other\n  e45 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)\n  e46 Button \"Dictate\" id=dictation (325,805,68,69)",
+      "chars": 1050,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 263,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 7,
+   "ok": true,
+   "error": null,
+   "wallMs": 3953.342291,
+   "ms": 3953.201542,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3953.201542,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 15,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 194.016834,
+    "ms": 193.8445,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 193.8445,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 992.998833,
+    "ms": 992.748584,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 992.748584,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 980d02c4\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email focused (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (28 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,49,54)\n  e39 Key \"Emoji\" id=emoji (54,759,49,54)\n  e40 Key \"space\" (103,759,99,54)\n  e43 Key \"return\" id=Return (301,759,99,54)\n  e44 Other\n  e45 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)\n  e46 Button \"Dictate\" id=dictation (325,805,68,69)",
+      "chars": 1050,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 263,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 8,
+   "ok": true,
+   "error": null,
+   "wallMs": 3946.715666,
+   "ms": 3946.575459,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3946.575459,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 15,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 213.320875,
+    "ms": 213.209167,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 213.209167,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 956.762417,
+    "ms": 956.562292,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 956.562292,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 980d02c4\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email focused (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (28 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,49,54)\n  e39 Key \"Emoji\" id=emoji (54,759,49,54)\n  e40 Key \"space\" (103,759,99,54)\n  e43 Key \"return\" id=Return (301,759,99,54)\n  e44 Other\n  e45 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)\n  e46 Button \"Dictate\" id=dictation (325,805,68,69)",
+      "chars": 1050,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 263,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 9,
+   "ok": true,
+   "error": null,
+   "wallMs": 3932.366416,
+   "ms": 3932.246375,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3932.246375,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 15,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 181.748667,
+    "ms": 181.586833,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 181.586833,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+      "chars": 586,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 147,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 1035.106666,
+    "ms": 1034.942458,
+    "calls": [
+     {
+      "kind": "mcp",
+      "tool": "list_elements",
+      "args": {
+       "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      },
+      "ms": 1034.942458,
+      "isError": false,
+      "error": null,
+      "timedOut": false,
+      "text": "Demo — accessibility tree, 402x874 points, screen 980d02c4\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email focused (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (28 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,49,54)\n  e39 Key \"Emoji\" id=emoji (54,759,49,54)\n  e40 Key \"space\" (103,759,99,54)\n  e43 Key \"return\" id=Return (301,759,99,54)\n  e44 Other\n  e45 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)\n  e46 Button \"Dictate\" id=dictation (325,805,68,69)",
+      "chars": 1050,
+      "images": [],
+      "other": [],
+      "structuredChars": 0
+     }
+    ],
+    "tokens": 263,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "flow",
+   "i": 0,
+   "ok": true,
+   "error": null,
+   "wallMs": 9556.707167,
+   "ms": 9555.484876,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 217.580583,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3930.496542,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "password",
+      "text": "secret1"
+     },
+     "ms": 4366.451917,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled SecureTextField \"Password\" at (201, 246) with 7 characters.",
+     "chars": 66,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 59.738292,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 981.217542,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 437,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 1,
+   "ok": true,
+   "error": null,
+   "wallMs": 8633.830625,
+   "ms": 8633.035875,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 292.959208,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3946.024125,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "password",
+      "text": "secret1"
+     },
+     "ms": 3349.909125,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled SecureTextField \"Password\" at (201, 246) with 7 characters.",
+     "chars": 66,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 62.451875,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 981.691542,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 437,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 2,
+   "ok": true,
+   "error": null,
+   "wallMs": 11556.589167,
+   "ms": 11555.812416,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 244.514875,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3933.6835,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "password",
+      "text": "secret1"
+     },
+     "ms": 4360.96625,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled SecureTextField \"Password\" at (201, 246) with 7 characters.",
+     "chars": 66,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 1880.38975,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 1136.258041,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 437,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 3,
+   "ok": true,
+   "error": null,
+   "wallMs": 11583.114625,
+   "ms": 11582.24279,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 224.068833,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3980.290375,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "password",
+      "text": "secret1"
+     },
+     "ms": 4343.069208,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled SecureTextField \"Password\" at (201, 246) with 7 characters.",
+     "chars": 66,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 1891.246208,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 1143.568166,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 437,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 4,
+   "ok": true,
+   "error": null,
+   "wallMs": 11541.395125,
+   "ms": 11540.474373000001,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 197.667458,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3944.97625,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "password",
+      "text": "secret1"
+     },
+     "ms": 4386.742208,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled SecureTextField \"Password\" at (201, 246) with 7 characters.",
+     "chars": 66,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 1879.710166,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 1131.378291,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 437,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 5,
+   "ok": true,
+   "error": null,
+   "wallMs": 11500.038583,
+   "ms": 11499.11925,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 155.24725,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3930.2395,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "password",
+      "text": "secret1"
+     },
+     "ms": 4390.131959,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled SecureTextField \"Password\" at (201, 246) with 7 characters.",
+     "chars": 66,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 1891.616458,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 1131.884083,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 437,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 6,
+   "ok": true,
+   "error": null,
+   "wallMs": 9649.949291,
+   "ms": 9649.217708999999,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 226.499209,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3972.559292,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "password",
+      "text": "secret1"
+     },
+     "ms": 4404.415167,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled SecureTextField \"Password\" at (201, 246) with 7 characters.",
+     "chars": 66,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 61.940833,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 983.803208,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 437,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 7,
+   "ok": true,
+   "error": null,
+   "wallMs": 11672.7535,
+   "ms": 11672.066334,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 284.625708,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3996.999209,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "password",
+      "text": "secret1"
+     },
+     "ms": 4373.621084,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled SecureTextField \"Password\" at (201, 246) with 7 characters.",
+     "chars": 66,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 1871.532333,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 1145.288,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 437,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 8,
+   "ok": true,
+   "error": null,
+   "wallMs": 11473.6365,
+   "ms": 11472.982625,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 200.508458,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3900.234708,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "password",
+      "text": "secret1"
+     },
+     "ms": 4358.364375,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled SecureTextField \"Password\" at (201, 246) with 7 characters.",
+     "chars": 66,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 1876.489792,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 1137.385292,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 437,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 9,
+   "ok": true,
+   "error": null,
+   "wallMs": 9466.598667,
+   "ms": 9465.876750000001,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 207.073791,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "email",
+      "text": "gary@example.com"
+     },
+     "ms": 3925.432459,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled TextField \"Email\" at (201, 194) with 16 characters.",
+     "chars": 58,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "fill",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "field": "password",
+      "text": "secret1"
+     },
+     "ms": 4324.915417,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Filled SecureTextField \"Password\" at (201, 246) with 7 characters.",
+     "chars": 66,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "tap",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "ref": "e7"
+     },
+     "ms": 62.820125,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Tapped e7 Button \"Sign In\" at (201, 350).",
+     "chars": 41,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 945.634958,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 437,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 0,
+   "ok": true,
+   "error": null,
+   "wallMs": 9631.106084,
+   "ms": 9630.439875,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 301.34925,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "batch_commands",
+     "args": {
+      "commands": [
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "email",
+         "text": "gary@example.com"
+        }
+       },
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "password",
+         "text": "secret1"
+        }
+       },
+       {
+        "tool": "tap_text",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "text": "signIn",
+         "match": "exact"
+        }
+       }
+      ]
+     },
+     "ms": 8355.041708,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "1. fill: Filled TextField \"Email\" at (201, 194) with 16 characters.\n2. fill: Filled SecureTextField \"Password\" at (201, 246) with 7 characters.\n3. tap_text: Tapped \"Sign In\" (Button) at (201, 350).",
+     "chars": 197,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 974.048917,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 444,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 1,
+   "ok": true,
+   "error": null,
+   "wallMs": 9515.269333,
+   "ms": 9514.893208000001,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 311.627917,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "batch_commands",
+     "args": {
+      "commands": [
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "email",
+         "text": "gary@example.com"
+        }
+       },
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "password",
+         "text": "secret1"
+        }
+       },
+       {
+        "tool": "tap_text",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "text": "signIn",
+         "match": "exact"
+        }
+       }
+      ]
+     },
+     "ms": 8226.288291,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "1. fill: Filled TextField \"Email\" at (201, 194) with 16 characters.\n2. fill: Filled SecureTextField \"Password\" at (201, 246) with 7 characters.\n3. tap_text: Tapped \"Sign In\" (Button) at (201, 350).",
+     "chars": 197,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 976.977,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 444,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 2,
+   "ok": true,
+   "error": null,
+   "wallMs": 11579.86125,
+   "ms": 11579.34325,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 219.366417,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "batch_commands",
+     "args": {
+      "commands": [
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "email",
+         "text": "gary@example.com"
+        }
+       },
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "password",
+         "text": "secret1"
+        }
+       },
+       {
+        "tool": "tap_text",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "text": "signIn",
+         "match": "exact"
+        }
+       }
+      ]
+     },
+     "ms": 10228.573333,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "1. fill: Filled TextField \"Email\" at (201, 194) with 16 characters.\n2. fill: Filled SecureTextField \"Password\" at (201, 246) with 7 characters.\n3. tap_text: Tapped \"Sign In\" (Button) at (201, 350).",
+     "chars": 197,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 1131.4035,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 444,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 3,
+   "ok": true,
+   "error": null,
+   "wallMs": 8494.107458,
+   "ms": 8493.539499999999,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 178.618417,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "batch_commands",
+     "args": {
+      "commands": [
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "email",
+         "text": "gary@example.com"
+        }
+       },
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "password",
+         "text": "secret1"
+        }
+       },
+       {
+        "tool": "tap_text",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "text": "signIn",
+         "match": "exact"
+        }
+       }
+      ]
+     },
+     "ms": 7331.343583,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "1. fill: Filled TextField \"Email\" at (201, 194) with 16 characters.\n2. fill: Filled SecureTextField \"Password\" at (201, 246) with 7 characters.\n3. tap_text: Tapped \"Sign In\" (Button) at (201, 350).",
+     "chars": 197,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 983.5775,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 444,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 4,
+   "ok": true,
+   "error": null,
+   "wallMs": 9541.748708,
+   "ms": 9541.388208999999,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 221.385417,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "batch_commands",
+     "args": {
+      "commands": [
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "email",
+         "text": "gary@example.com"
+        }
+       },
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "password",
+         "text": "secret1"
+        }
+       },
+       {
+        "tool": "tap_text",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "text": "signIn",
+         "match": "exact"
+        }
+       }
+      ]
+     },
+     "ms": 8342.387625,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "1. fill: Filled TextField \"Email\" at (201, 194) with 16 characters.\n2. fill: Filled SecureTextField \"Password\" at (201, 246) with 7 characters.\n3. tap_text: Tapped \"Sign In\" (Button) at (201, 350).",
+     "chars": 197,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 977.615167,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 444,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 5,
+   "ok": true,
+   "error": null,
+   "wallMs": 12598.492208,
+   "ms": 12597.934374,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 300.997958,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "batch_commands",
+     "args": {
+      "commands": [
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "email",
+         "text": "gary@example.com"
+        }
+       },
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "password",
+         "text": "secret1"
+        }
+       },
+       {
+        "tool": "tap_text",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "text": "signIn",
+         "match": "exact"
+        }
+       }
+      ]
+     },
+     "ms": 10799.518541,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "1. fill: Filled TextField \"Email\" at (201, 194) with 16 characters.\n2. fill: Filled SecureTextField \"Password\" at (201, 246) with 7 characters.\n3. tap_text: Tapped \"Sign In\" (Button) at (201, 350).",
+     "chars": 197,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 1497.417875,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 444,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 6,
+   "ok": true,
+   "error": null,
+   "wallMs": 9464.3945,
+   "ms": 9463.777249,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 201.764208,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "batch_commands",
+     "args": {
+      "commands": [
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "email",
+         "text": "gary@example.com"
+        }
+       },
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "password",
+         "text": "secret1"
+        }
+       },
+       {
+        "tool": "tap_text",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "text": "signIn",
+         "match": "exact"
+        }
+       }
+      ]
+     },
+     "ms": 8282.717416,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "1. fill: Filled TextField \"Email\" at (201, 194) with 16 characters.\n2. fill: Filled SecureTextField \"Password\" at (201, 246) with 7 characters.\n3. tap_text: Tapped \"Sign In\" (Button) at (201, 350).",
+     "chars": 197,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 979.295625,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 444,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 7,
+   "ok": true,
+   "error": null,
+   "wallMs": 8392.249625,
+   "ms": 8391.833917,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 291.242292,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "batch_commands",
+     "args": {
+      "commands": [
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "email",
+         "text": "gary@example.com"
+        }
+       },
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "password",
+         "text": "secret1"
+        }
+       },
+       {
+        "tool": "tap_text",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "text": "signIn",
+         "match": "exact"
+        }
+       }
+      ]
+     },
+     "ms": 7156.791541,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "1. fill: Filled TextField \"Email\" at (201, 194) with 16 characters.\n2. fill: Filled SecureTextField \"Password\" at (201, 246) with 7 characters.\n3. tap_text: Tapped \"Sign In\" (Button) at (201, 350).",
+     "chars": 197,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 943.800084,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 444,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 8,
+   "ok": true,
+   "error": null,
+   "wallMs": 11537.720208,
+   "ms": 11537.142334,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 303.762042,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "batch_commands",
+     "args": {
+      "commands": [
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "email",
+         "text": "gary@example.com"
+        }
+       },
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "password",
+         "text": "secret1"
+        }
+       },
+       {
+        "tool": "tap_text",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "text": "signIn",
+         "match": "exact"
+        }
+       }
+      ]
+     },
+     "ms": 10117.941833,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "1. fill: Filled TextField \"Email\" at (201, 194) with 16 characters.\n2. fill: Filled SecureTextField \"Password\" at (201, 246) with 7 characters.\n3. tap_text: Tapped \"Sign In\" (Button) at (201, 350).",
+     "chars": 197,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 1115.438459,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 444,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 9,
+   "ok": true,
+   "error": null,
+   "wallMs": 9547.912542,
+   "ms": 9547.423125,
+   "calls": [
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 207.01175,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0e8c5d73\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField placeholder=\"Password\" id=password (36,236,330,21)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Not signed in\" id=status\n  e9 TabBar \"Tab Bar\"\n    e10 Button \"Login\" selected (111,795,94,54)\n    e11 Button \"Items\" (197,795,94,54)",
+     "chars": 586,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "batch_commands",
+     "args": {
+      "commands": [
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "email",
+         "text": "gary@example.com"
+        }
+       },
+       {
+        "tool": "fill",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "field": "password",
+         "text": "secret1"
+        }
+       },
+       {
+        "tool": "tap_text",
+        "arguments": {
+         "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+         "text": "signIn",
+         "match": "exact"
+        }
+       }
+      ]
+     },
+     "ms": 8364.890792,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "1. fill: Filled TextField \"Email\" at (201, 194) with 16 characters.\n2. fill: Filled SecureTextField \"Password\" at (201, 246) with 7 characters.\n3. tap_text: Tapped \"Sign In\" (Button) at (201, 350).",
+     "chars": 197,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    },
+    {
+     "kind": "mcp",
+     "tool": "list_elements",
+     "args": {
+      "device": "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     },
+     "ms": 975.520583,
+     "isError": false,
+     "error": null,
+     "timedOut": false,
+     "text": "Demo — accessibility tree, 402x874 points, screen 0c1c985d\ne1 Application \"Demo\" (0,0,402,874)\n  e2 StaticText \"Sign In\" heading\n  e3 CollectionView scrollable (0,0,402,874)\n    e4 TextField value=\"gary@example.com\" placeholder=\"Email\" id=email (36,183,330,22)\n    e5 SecureTextField value=\"•••••••\" placeholder=\"Password\" id=password focused (36,236,330,20)\n    e6 Switch \"Remember me\" off id=remember (16,272,370,52) tap=(337,298)\n    e7 Button \"Sign In\" id=signIn (16,324,370,52)\n    e8 StaticText \"Welcome, gary@example.com\" id=status\n  e9 Button \"Passwords\" (30,546,342,44)\n  Keys \"q\" \"w\" \"e\" \"r\" \"t\" \"y\" \"u\" \"i\" \"o\" \"p\" \"a\" \"s\" … (26 character keys: type_text types text; include_keyboard lists every key)\n  e29 Key \"shift\" (5,705,51,54)\n  e37 Key \"delete\" (348,705,52,54)\n  e38 Key \"numbers\" id=more (5,759,99,54)\n  e39 Key \"space\" (103,759,197,54)\n  e40 Key \"return\" id=Return (301,759,99,54)\n  e41 Other\n  e42 Button \"Next keyboard\" value=\"Deutsch (Deutschland)\" (8,806,68,69)",
+     "chars": 985,
+     "images": [],
+     "other": [],
+     "structuredChars": 0
+    }
+   ],
+   "tokens": 444,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  }
+ ],
+ "condition": {
+  "deviceHubAsked": false,
+  "deviceHubRunning": false,
+  "simulator": "headless (simctl boot, no Device Hub)"
+ },
+ "environment": {
+  "date": "2026-12-22T17:27:23.398Z",
+  "macos": "27.3 (26C62)",
+  "hardware": {
+   "model": "Mac17,8",
+   "cpu": "Apple M5 Pro",
+   "cores": 18,
+   "memoryGB": 48
+  },
+  "xcode": "Xcode 27.3, Build version 27C47",
+  "node": "v26.15.1",
+  "simulator": {
+   "udid": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+   "name": "Bench iPhone 17 Pro",
+   "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+   "runtime": "iOS 27.3 (24C64)"
+  }
+ },
+ "version": "1.16.0",
+ "server": {
+  "startToListMs": 98.71,
+  "initMs": 57.854625,
+  "listMs": 37.209458,
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+   "name": "device-mcp",
+   "title": "Device MCP",
+   "version": "1.16.0"
+  },
+  "toolCount": 82,
+  "toolNames": [
+   "list_devices",
+   "start_simulator",
+   "shut_down_simulator",
+   "select_device",
+   "stop_mirroring",
+   "start_mirroring",
+   "reconnect_device",
+   "unpair_device",
+   "remove_device",
+   "get_device_info",
+   "take_screenshot",
+   "save_screenshot",
+   "start_recording",
+   "stop_recording",
+   "get_foreground_app",
+   "list_elements",
+   "view_hierarchy",
+   "tap",
+   "tap_text",
+   "double_tap",
+   "long_press",
+   "swipe",
+   "scroll",
+   "scroll_to",
+   "drag",
+   "draw",
+   "pinch",
+   "two_finger_gesture",
+   "set_slider",
+   "type_text",
+   "fill",
+   "press_key",
+   "hide_keyboard",
+   "press_button",
+   "system_gesture",
+   "go_back",
+   "rotate",
+   "fold",
+   "turn_crown",
+   "set_appearance",
+   "set_accessibility",
+   "set_language",
+   "set_volume",
+   "set_connectivity",
+   "set_status_bar",
+   "list_apps",
+   "launch_app",
+   "list_processes",
+   "terminate_app",
+   "install_app",
+   "uninstall_app",
+   "open_settings",
+   "open_url",
+   "build_and_run",
+   "set_location",
+   "clear_location",
+   "get_clipboard",
+   "set_clipboard",
+   "list_crashes",
+   "get_crash",
+   "download_app_container",
+   "list_webviews",
+   "inspect_webview_element",
+   "open_web_inspector",
+   "app_files",
+   "get_device_log",
+   "request_human_action",
+   "set_automation",
+   "handle_alert",
+   "wait_for",
+   "wait",
+   "get_license",
+   "activate_license",
+   "remove_license",
+   "report_bug",
+   "get_app_info",
+   "set_app_settings",
+   "list_projects",
+   "manage_emulator",
+   "export_diagnostics",
+   "canvas",
+   "batch_commands"
+  ],
+  "definitionsChars": 56967,
+  "instructionsChars": 9937,
+  "outputSchemaChars": 411,
+  "env": [],
+  "command": "device-mcp"
+ },
+ "leftoversKilled": [],
+ "finishedAt": "2026-12-22T17:33:52.094Z",
+ "mcpNotifications": 0,
+ "strayStdout": [],
+ "quick": {
+  "warmup": {
+   "n": 1,
+   "ok": 1,
+   "medianMs": 193.277458,
+   "p90Ms": 193.277458,
+   "medianTokens": 153
+  },
+  "read": {
+   "n": 20,
+   "ok": 20,
+   "medianMs": 6.2348955,
+   "p90Ms": 7.211917,
+   "medianTokens": 153
+  },
+  "tap": {
+   "n": 20,
+   "ok": 20,
+   "medianMs": 388.32397949999995,
+   "p90Ms": 419.060917,
+   "medianTokens": 11
+  },
+  "type": {
+   "n": 10,
+   "ok": 10,
+   "medianMs": 3949.270167,
+   "p90Ms": 3964.032583,
+   "medianTokens": 15
+  },
+  "flow": {
+   "n": 10,
+   "ok": 10,
+   "medianMs": 11486.0509375,
+   "p90Ms": 11582.24279,
+   "medianTokens": 437
+  },
+  "flowBatch": {
+   "n": 10,
+   "ok": 10,
+   "medianMs": 9544.405666999999,
+   "p90Ms": 11579.34325,
+   "medianTokens": 444
+  }
+ },
+ "conditionAtEnd": {
+  "deviceHubRunning": false
+ }
+}

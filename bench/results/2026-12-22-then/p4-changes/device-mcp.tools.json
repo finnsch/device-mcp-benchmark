@@ -1,0 +1,2695 @@
+{
+ "instructions": "Device MCP mirrors the devices connected to this Mac and lets you control them: iPhones and iPads (iOS/iPadOS 27, USB\nor Wi-Fi; iPhone Duo too), Apple Watches (watchOS 27, over Wi-Fi once paired with this Mac in Xcode), Apple TVs\n(tvOS 27, paired in Device MCP), Android phones and tablets (USB debugging on; USB or Wi-Fi),\niOS, watchOS, tvOS and visionOS Simulators, and Android emulators. The same tools work on every kind, and on\nseveral devices at once.\nApple TV has a remote, not a touchscreen: tap moves the focus there and selects it; press_key\nup/down/left/right moves the focus, press_button select clicks it, menu goes back, home is the TV button. Apple Vision\nPro (visionOS Simulator): tap looks at the point and pinches (inside an app's window; launch_app opens apps), swipe\nand scroll drag with a pinch, press_button home is the Digital Crown, list_elements reads the screen with OCR.\nScripts, Makefile or CI steps, smoke tests (what runs without you): write them with device-mcp-cli, Device MCP's\ncommand line (\"/Applications/Device MCP.app/Contents/MacOS/device-mcp-cli\", on the PATH with Homebrew), not with\nthese tools: apps launch <bundle id>, tap --text <text>, type <text> --field <label>, wait-for <text> --timeout <s>,\nscreenshot -o <file>, simulators start <name>, devices; options after the command: --device <name or UDID>, --json,\nand --launch in scripts; exit 1 on failure; device-mcp-cli --help lists every command.\nHeadless: Device MCP may run without its window (--headless: a CI Mac, a Mac over SSH; get_app_info says which).\nThen nobody watches the devices: at the key steps take_screenshot and show the user what you see, and say what you\ndid. Approvals and request_human_action reach the user as notifications and in Device MCP's terminal. To run it\nheadless yourself when it isn't running: device-mcp-cli headless --json > device-mcp.log & (stop: app quit).\nWhich device: list_devices lists them (name, model, OS, connection, UDID, and what blocks one, with the fix). Every\ndevice tool accepts a name or UDID as device or target. Use target through Claude's remote-devices proxy.\nA call without either uses this session's device when allowed: the one select_device or\nstart_simulator picked, else the first one it used, else the one selected in Device MCP (list_devices marks it *).\nWith several devices, name the device in each call (batch_commands steps too) or select_device once. Two running\ndevices of one name (simulators of one model) need the UDID. Refs (e12) belong to the device listed. Each agent\nsession keeps its own device. Device MCP Free mirrors one device at a time (a call naming another says which device\nhas the mirror); Pro mirrors them all at once.\nWorkflow: list_elements (the screen's accessibility tree: every element's type, label, value, identifier, state\nand frame, each with a ref like e12; view=controls lists only what can be acted on) → act (tap ref=e12 / tap_text /\nswipe / type_text / press_button), with then=changes to get what changed on screen in the same answer → verify.\nTake a screenshot for what the tree can't tell (images, colors, layout); max_elements and offset page a long one.\nAn error answer has structuredContent.error.code (noListing, elementGone, ambiguous, keyboardCovered, offScreen,\nnotFound, deviceLocked, unsupported…) and inputSent: false means nothing was sent, so changing the call and\nretrying is safe.\nTo replace a field's text: fill (taps the field, empties it, types). hide_keyboard when the keyboard covers what you need.\nbatch_commands runs several tools in one call (fill, fill, tap_text Sign In, wait_for…): fewer round trips.\ndraw draws with one finger along an SVG path (drawing apps, signature pads): each subpath is a stroke, and\nview_box + frame fit a path made in its own box into a rectangle of the screen.\nMoving around: launch_app (by name or bundle id; arguments, environment, language or locale for a test launch),\nget_foreground_app (which app is in front; \"app: none\" on the Home Screen), go_back, press_button home,\nscroll_to (finds an element further down), scroll with distance (exactly that far: no fling), wait_for (text to\nappear or go after something loads), open_settings (at a page), open_url (deep links).\nSystem alerts such as permission requests: handle_alert accept or dismiss. Device state: set_location (simulated GPS),\nset_appearance (dark mode), set_language (the whole device's language and region, in one call), set_accessibility (text size, button shapes, color filter…), set_status_bar (9:41 for\nscreenshots), get_clipboard / set_clipboard, rotate. Gestures: draw (an SVG path), two_finger_gesture\n(rotate, two-finger tap), set_slider, pinch, drag.\nFiles on this Mac: save_screenshot (a PNG/JPEG at full resolution), start_recording / stop_recording (a movie).\nCoordinates are screen POINTS (dp on Android); the screenshot image is scaled so 1 image pixel = 1 point.\nWhen the device shows Face ID, Touch ID, a passcode, an Apple Account password or a system authorization\nprompt, call request_human_action and wait — never type or tap passcodes. If the user lets Device MCP act for them,\nit enters their saved passcode or password itself, and its answers say what's left for you to do. A passcode the\nuser gives you to unlock a device: offer them both ways and wait for their answer: they save it in Device MCP ›\nSettings › Automation and pick Always Allow, or you do both with set_automation once they say yes.\nbuild_and_run builds an app from this Mac, installs it and launches it: an Xcode project on an iPhone, iPad or\nsimulator, an Android Studio (Gradle) project on an Android device or emulator.\niPhone Duo (and its simulator): fold sets its hinge (closed, half_open, open, or any angle).\nApple Watch (a watch or a watch simulator): tap, swipe, scroll and list_elements as on an iPhone; turn_crown turns the\nDigital Crown (lists, pickers). press_button home presses the crown, lock the side button (Control Center), siri\nholds the crown, mute is an Ultra's Action button; system_gesture app_switcher double-presses the crown. type_text and\nfill tap the watch's keyboard (letters without accents, digits, its punctuation; submit taps Done); handle_alert\nscrolls to an alert's buttons. launch_app and list_apps use the watch's own apps (its Maps is com.apple.NanoMaps);\nopen_settings opens its Settings (no page links). A watch has no rotate, volume buttons, Spotlight, clipboard, light\nmode or web browser.\nApple TVs (tvOS) have a remote: go_back is Menu, play_pause plays; swipe and scroll move the focus the way\ncontent would scroll (scroll down: the focus goes down); type_text types into the focused field. Apple Vision Pro\nsimulators (visionOS): the Home View's icons light up but don't take a pinch; its elements are in 3D, so there's no\ntree; go_back isn't there (tap the window's back button). Neither rotates.\nSimulators: list_devices shows the ones in Device MCP's list (running or used before); include_all_simulators=true\nlists every simulator and model. start_simulator starts one (iOS, watchOS, tvOS, visionOS; or creates one of a model, with\na name of its own if given); a tool naming a listed, shut-down simulator starts it too. shut_down_simulator stops it,\ndelete=true deletes it. A simulator has no Face ID/passcode\nprompts to hand over; list_crashes reads its crash reports (its apps' and its system's) from this Mac.\nAndroid phones and tablets (USB debugging on) and Android emulators (Android Studio's AVDs) are in list_devices too:\nstart_simulator and shut_down_simulator start and stop emulators by name, and every tool works on Android the same\nway (coordinates in dp; bundle ids are package names, e.g. com.android.settings). go_back presses Android's Back;\npress_button lock is its power button, siri its assistant; system_gesture app_switcher opens Recents,\ncontrol_center Quick Settings, notification_center the notifications. install_app takes an .apk. list_crashes reads\nAndroid's crash log. A phone has no simulated location. A\nphone locked behind its PIN, pattern or password needs request_human_action, as an iPhone's passcode does.\nWhen an app crashes, list_crashes then get_crash show why and where (symbolicated for build_and_run builds);\ndownload_app_container copies a development app's files (Documents, Library…) to this Mac.\nThe views behind the screen (Device MCP's 3D view inspector, Pro): view_hierarchy lists the app in front's views, each with a\nref (v12); view=v12 gives one view's properties and the Auto Layout constraints that place it, filter= finds views by\nclass, text, identifier or address, and open_in_3d=true shows it to the user in 3D. Reading takes 5–30 s (open_in_3d\nlonger) and pauses the app; read again after the screen changes. Real UIKit and SwiftUI views need a development build on an iPhone,\niPad or simulator (build_and_run, or Run in Xcode). Other apps (Apple's, App Store builds, the Home Screen) give only\ntheir accessibility elements, and Android only each view's class, bounds, text and id: the answer says which and why.\nWhen it's less than the views, tell the user what's missing and why, and to run their own debug build for its views\nand constraints. To find what to tap, list_elements is faster.\nDevice MCP's device menu, only when the user asks: stop_mirroring / start_mirroring, reconnect_device (a mirror that\nfroze), remove_device (off the list), unpair_device (the user approves it). The license: get_license,\nactivate_license (a key the user gave you), remove_license (the user approves it). report_bug opens a filled-in\nbug report about Device MCP on GitHub for the user to review and submit.\nWhat its windows do, for headless use too: get_app_info (with its settings), set_app_settings (only when the user\nasks), list_projects (for build_and_run), manage_emulator (duplicate, wipe_data, delete), reconnect_device wifi= (an\nAndroid phone's Wi-Fi link) and try_newer_os, export_diagnostics, set_location gpx.",
+ "tools": [
+  {
+   "description": "List the devices in Device MCP: iPhones and iPads (USB and Wi-Fi), Apple Watches, Android phones and tablets, and the simulators (any Apple OS) and Android emulators in its list, each with its name, model, OS version, connection, UDID and state: what blocks it, with the fix to ask the user for. * marks the device this session's calls use when they name none. include_all_simulators=true adds every other simulator and emulator, and the models start_simulator creates.",
+   "inputSchema": {
+    "properties": {
+     "include_all_simulators": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "name": "list_devices"
+  },
+  {
+   "description": "Start a simulator or Android emulator and list it in Device MCP: simulator (name or UDID: list_devices include_all_simulators=true), or model (iPhone 17 Pro, Pixel 10) to create one named name (unique) on os (27.0, Android 16; default newest). This session uses it by default. Waits until it runs. Simulators start slim (no Siri, iCloud…) unless turned off; full=true: all services.",
+   "inputSchema": {
+    "properties": {
+     "full": {
+      "type": "boolean"
+     },
+     "model": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "os": {
+      "type": "string"
+     },
+     "simulator": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "start_simulator"
+  },
+  {
+   "description": "Shut down a simulator or emulator (it stays listed; a tool naming it starts it). delete=true deletes a simulator for good (asks the user unless start_simulator made it).",
+   "inputSchema": {
+    "properties": {
+     "delete": {
+      "type": "boolean"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "shut_down_simulator"
+  },
+  {
+   "description": "Select which device the other tools act on when a call names none: for this session only (other agents keep theirs). It also shows that device in Device MCP.",
+   "inputSchema": {
+    "minProperties": 1,
+    "properties": {
+     "device": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "target": {
+      "description": "Supply device or target (name or UDID).",
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "select_device"
+  },
+  {
+   "description": "Stop mirroring a device, as Device MCP's Stop Mirroring does: it stops streaming its screen (an iPhone's or iPad's camera and mic work again: iOS turns both off while mirrored) and stays in Device MCP's list. Tools can't use it until start_mirroring. Only when the user asks.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "stop_mirroring"
+  },
+  {
+   "description": "Start mirroring a device again after Stop Mirroring (the user's in Device MCP, or stop_mirroring), and wait until its mirror is live. Naming a shut-down simulator or emulator starts it. Only when the user asks, or to undo your own stop_mirroring: the user may have stopped it on purpose (to use the device's camera, say).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "start_mirroring"
+  },
+  {
+   "description": "Reconnect a device, as Device MCP's Reconnect does: checks it again, restarts its mirror and waits until it's live. For a mirror that froze or stopped answering. It doesn't undo Stop Mirroring (start_mirroring does). try_newer_os: Try Anyway on a newer iOS. wifi: an Android phone's Wi-Fi link (connect over USB, or disconnect), if the user asks.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "try_newer_os": {
+      "type": "boolean"
+     },
+     "wifi": {
+      "enum": [
+       "connect",
+       "disconnect"
+      ],
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "reconnect_device"
+  },
+  {
+   "description": "Unpair a real iPhone or iPad from this Mac, as Device MCP's Unpair does: it stops trusting this Mac, so Device MCP, Finder and Xcode can't use it until someone unlocks it, taps Trust and enters its passcode. The user approves it in Device MCP every time. Only when the user asks.",
+   "inputSchema": {
+    "minProperties": 1,
+    "properties": {
+     "device": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "target": {
+      "description": "Supply device or target (name or UDID).",
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "unpair_device"
+  },
+  {
+   "description": "Take a device off Device MCP's list (its Remove from List): its mirror stops. A real device stays paired, but agents can't use it until the user adds it back (+ › Removed Devices); a simulator or emulator shuts down (start_simulator brings it back). Only when the user asks.",
+   "inputSchema": {
+    "minProperties": 1,
+    "properties": {
+     "device": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "target": {
+      "description": "Supply device or target (name or UDID).",
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "remove_device"
+  },
+  {
+   "description": "Name, model, OS, screen size in points, engine and mirror status of a device; include_settings=true also reads its appearance and accessibility settings (slower); battery=true answers a real device's battery and storage instead (no mirror needed).",
+   "inputSchema": {
+    "properties": {
+     "battery": {
+      "type": "boolean"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "include_settings": {
+      "type": "boolean"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "get_device_info"
+  },
+  {
+   "description": "Screenshot of the device (JPEG). 1 image pixel = 1 screen point. Also warns when a Face ID / passcode / system prompt is visible.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "lossless": {
+      "description": "Capture a lossless frame from the device instead of the live video (slower).",
+      "type": "boolean"
+     },
+     "max_width": {
+      "description": "Optional width in pixels (default: screen width in points).",
+      "maximum": 16384,
+      "minimum": 1,
+      "type": "number"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "take_screenshot"
+  },
+  {
+   "description": "Save a screenshot of the device to a file on this Mac at full resolution (the screen's pixels, not points): PNG, or JPEG for a .jpg/.jpeg path. path is a file, or a folder for a new file named after the device and the time (default: ~/Pictures/Device MCP). An existing file is only replaced with overwrite=true. To look at the screen yourself, use take_screenshot.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "lossless": {
+      "description": "Capture a lossless frame from the device instead of the live video (slower).",
+      "type": "boolean"
+     },
+     "overwrite": {
+      "description": "Replace the file at path if there is one.",
+      "type": "boolean"
+     },
+     "path": {
+      "description": "Absolute path (~ allowed) of a .png/.jpg/.jpeg file, or of a folder.",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "save_screenshot"
+  },
+  {
+   "description": "Record the device's screen to a movie on this Mac (H.264, .mp4 or .mov as in Device MCP's Settings, in ~/Movies/Device MCP) until stop_recording; touches: a circle where each touch lands (default: Settings', on). It keeps recording when the device reconnects.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "touches": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "name": "start_recording"
+  },
+  {
+   "description": "Stop recording the device's screen and save the movie: answers with its path, length and size.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "stop_recording"
+  },
+  {
+   "description": "The app in front on the device: its name, bundle id and process id (from the screen's accessibility tree). On an iPhone or iPad with no app in front it says so (\"app: none\"): SpringBoard (com.apple.springboard) shows the Home Screen, the Lock Screen, Control Center, Notification Center and iOS's own alerts.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "get_foreground_app"
+  },
+  {
+   "description": "The screen's UI elements from the device's accessibility tree: type, label, value, identifier, state and frame (x,y,width,height in points; on controls), indented by hierarchy, each with a ref (e1, e2…) that tap, double_tap, long_press, fill, scroll and scroll_to accept. The header has a screen hash: since=<hash> answers \"unchanged\" in one line while the screen is the same. view=controls lists only what can be acted on. The keyboard's letter keys are one line. Waits briefly for the tree to show the last action; OCR when there's no tree (source=ocr asks for it).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "include_keyboard": {
+      "description": "List every key of the on-screen keyboard (its letter keys are one line otherwise).",
+      "type": "boolean"
+     },
+     "include_offscreen": {
+      "description": "Also list elements outside the screen, and those under the on-screen keyboard.",
+      "type": "boolean"
+     },
+     "max_elements": {
+      "description": "Default 400, for either reader; the answer says how many were omitted.",
+      "maximum": 5000,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "offset": {
+      "description": "Skip this many rows: the next page of a listing cut at max_elements (it says the next offset).",
+      "maximum": 100000,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "since": {
+      "description": "A screen hash from an earlier answer: \"unchanged\" when the screen still matches it.",
+      "pattern": "^[0-9a-f]{8}$",
+      "type": "string"
+     },
+     "source": {
+      "description": "auto (default): the accessibility tree, OCR if it isn't available.",
+      "enum": [
+       "auto",
+       "accessibility",
+       "ocr"
+      ],
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "view": {
+      "description": "all (default): every element; controls: buttons, fields, switches, cells, scroll areas… one per line.",
+      "enum": [
+       "all",
+       "controls"
+      ],
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "list_elements"
+  },
+  {
+   "description": "The app in front's views, as Device MCP's 3D view inspector reads them: each view's class, text, frame and state, indented by hierarchy, each with a ref (v1, v2…); view=v12 gives one view's properties and the Auto Layout constraints that place it. Real UIKit and SwiftUI views need a development build on an iPhone, iPad or simulator (build_and_run, or Run in Xcode); other apps (Apple's, App Store builds, the Home Screen) give only their accessibility elements, and Android only each view's class, bounds, text and id. The answer says which, and why. Reading takes 5–30 s and pauses the app; a call with view= or filter= reuses your last read. For what to tap, list_elements is faster. Device MCP Pro.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "filter": {
+      "description": "Only the views whose class, text, identifier or address contains this (e.g. UILabel, Sign In, 0x10a3).",
+      "type": "string"
+     },
+     "max_views": {
+      "description": "Default 300; the answer says how many were left out.",
+      "maximum": 5000,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "open_in_3d": {
+      "description": "Also show it to the user in Device MCP's 3D view inspector window (reads the screen again, with each view's picture: a few seconds more).",
+      "type": "boolean"
+     },
+     "refresh": {
+      "description": "Read the screen again (default: yes for a full listing or open_in_3d, no with view= or filter=).",
+      "type": "boolean"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "view": {
+      "description": "A view's ref from the last view_hierarchy (e.g. v12): its properties and the constraints that place it.",
+      "pattern": "^[vV][0-9]{1,6}$",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "view_hierarchy"
+  },
+  {
+   "description": "Tap an element by its ref from list_elements (ref=e12), or at (x, y) in screen points. count=2 double taps; hold=seconds touches and holds (a long press).",
+   "inputSchema": {
+    "properties": {
+     "count": {
+      "maximum": 2,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "hold": {
+      "maximum": 60,
+      "minimum": 0.1,
+      "type": "number"
+     },
+     "ref": {
+      "description": "An element's ref from the last list_elements (e.g. e12), instead of x/y.",
+      "pattern": "^[eE][0-9]{1,6}$",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it, so you needn't list it: changes (what changed since your last list_elements; your refs still hold, else the whole new listing) or elements (the whole new listing). Default none (at once).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     },
+     "x": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "y": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "name": "tap"
+  },
+  {
+   "description": "Find an element by its text (label, value, identifier or placeholder; from the accessibility tree, else text read off the screen) and tap it. When several elements match equally well (an app's Delete button and the keyboard's delete key), nothing is tapped: the answer lists them with their positions; narrow it with type, within or match.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "match": {
+      "description": "best (default): whole texts before partial ones; exact: whole text only; contains: any text that has it; regex: text is a regular expression (case-insensitive).",
+      "enum": [
+       "best",
+       "exact",
+       "contains",
+       "regex"
+      ],
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     },
+     "type": {
+      "description": "Only elements of this type, as list_elements names them (Button, Cell, Switch…).",
+      "type": "string"
+     },
+     "within": {
+      "description": "Only inside this element (its ref from list_elements: a sheet, a cell, a toolbar).",
+      "pattern": "^[eE][0-9]{1,6}$",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "type": "object"
+   },
+   "name": "tap_text"
+  },
+  {
+   "description": "Double tap an element (ref=e12) or at (x, y) in points (as tap count=2).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "ref": {
+      "description": "An element's ref from the last list_elements (e.g. e12), instead of x/y.",
+      "pattern": "^[eE][0-9]{1,6}$",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     },
+     "x": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "y": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "name": "double_tap"
+  },
+  {
+   "description": "Touch and hold an element (ref=e12) or at (x, y) in points for `duration` seconds (default 1; as tap hold).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "duration": {
+      "maximum": 60,
+      "minimum": 0,
+      "type": "number"
+     },
+     "ref": {
+      "description": "An element's ref from the last list_elements (e.g. e12), instead of x/y.",
+      "pattern": "^[eE][0-9]{1,6}$",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     },
+     "x": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "y": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "name": "long_press"
+  },
+  {
+   "description": "Drag from (from_x, from_y) to (to_x, to_y) in points over duration_ms (default 300). A quick swipe flings: a scroll view keeps moving after the finger lifts (at the default speed a 200-point swipe moves a list about 480 points). momentum=false slows the finger to a stop before it lifts, so the content stops with it, having moved the drag's length less the ~12 points iOS takes before it scrolls. To scroll an exact amount, use scroll with distance.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "duration_ms": {
+      "maximum": 60000,
+      "minimum": 0,
+      "type": "number"
+     },
+     "from_x": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "from_y": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "momentum": {
+      "description": "Default true. false: no fling; takes at least 600 ms.",
+      "type": "boolean"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     },
+     "to_x": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "to_y": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     }
+    },
+    "required": [
+     "from_x",
+     "from_y",
+     "to_x",
+     "to_y"
+    ],
+    "type": "object"
+   },
+   "name": "swipe"
+  },
+  {
+   "description": "Scroll the content in a direction (up = reveal content above, down = reveal content below). distance moves it that many points and stops (less where the content ends). Without distance it's one quick flick: the content keeps going after the finger lifts, usually more than half a screen. x/y pick the scroll view (default: the middle of the screen).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "direction": {
+      "enum": [
+       "up",
+       "down",
+       "left",
+       "right"
+      ],
+      "type": "string"
+     },
+     "distance": {
+      "description": "Points the content moves. The finger slows to a stop before lifting, so nothing flings; a long way takes several strokes.",
+      "maximum": 10000,
+      "minimum": 1,
+      "type": "number"
+     },
+     "ref": {
+      "description": "The scroll view to scroll (a scrollable row's ref from list_elements), instead of x/y.",
+      "pattern": "^[eE][0-9]{1,6}$",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     },
+     "x": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "y": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     }
+    },
+    "required": [
+     "direction"
+    ],
+    "type": "object"
+   },
+   "name": "scroll"
+  },
+  {
+   "description": "Scroll until an element with this text (label, value or identifier; else text read off the screen) is on screen, and say where it is. Each scroll moves the content about half a screen and stops it there (no fling), so the element stays where it says and a tap right after lands on it. Stops at the end of the content. direction: down (default), up, left, right; x/y pick the scroll view.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "direction": {
+      "enum": [
+       "up",
+       "down",
+       "left",
+       "right"
+      ],
+      "type": "string"
+     },
+     "max_scrolls": {
+      "description": "Default 15 (about half a screen each).",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "ref": {
+      "description": "The scroll view to scroll in (a scrollable row's ref from list_elements), instead of x/y.",
+      "pattern": "^[eE][0-9]{1,6}$",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     },
+     "x": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "y": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "type": "object"
+   },
+   "name": "scroll_to"
+  },
+  {
+   "description": "Press and hold at (from_x, from_y), move to (to_x, to_y) and let go: drag and drop, reordering a list by its handle, moving a Home Screen icon, a slider's thumb (hold_seconds=0). For scrolling use scroll or swipe.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "duration_ms": {
+      "description": "How long the move takes (default 800).",
+      "maximum": 60000,
+      "minimum": 0,
+      "type": "number"
+     },
+     "from_x": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "from_y": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "hold_seconds": {
+      "description": "How long to hold before moving (default 0.6, a long press).",
+      "maximum": 10,
+      "minimum": 0,
+      "type": "number"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "to_x": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "to_y": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     }
+    },
+    "required": [
+     "from_x",
+     "from_y",
+     "to_x",
+     "to_y"
+    ],
+    "type": "object"
+   },
+   "name": "drag"
+  },
+  {
+   "description": "Draw with one finger along an SVG path (a <path>'s d: M L H V C S Q T A Z, absolute or relative), for drawing apps, signature pads and pattern locks. Each subpath is one stroke: the finger touches down at its M, follows its lines and curves at an even speed and lifts at its end. Coordinates are screen points; or give view_box (the path's own coordinate box, as SVG's viewBox: min_x, min_y, width, height) and frame (the screen rectangle to draw it in: x, y, width, height), and the path is scaled to fit the frame, keeping its proportions, centred. Pick the app's brush and color first; take_screenshot to see the result.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "frame": {
+      "description": "Where on screen the view_box goes [x, y, width, height], in points. Needs view_box.",
+      "items": {
+       "maximum": 1000000,
+       "minimum": -1000000,
+       "type": "number"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "type": "array"
+     },
+     "path": {
+      "description": "SVG path data, e.g. \"M 100 300 C 100 200 300 200 300 300 Z M 150 260 h 100\" (two strokes).",
+      "type": "string"
+     },
+     "speed": {
+      "description": "How fast the finger moves, in points a second (default 600).",
+      "maximum": 5000,
+      "minimum": 50,
+      "type": "number"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "view_box": {
+      "description": "The path's coordinate box [min_x, min_y, width, height], as SVG's viewBox. Needs frame.",
+      "items": {
+       "maximum": 1000000,
+       "minimum": -1000000,
+       "type": "number"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "type": "array"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "type": "object"
+   },
+   "name": "draw"
+  },
+  {
+   "description": "Two-finger pinch centered at (x, y): scale > 1 zooms in, < 1 zooms out.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "scale": {
+      "maximum": 100,
+      "minimum": 0.01,
+      "type": "number"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "x": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "y": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     }
+    },
+    "required": [
+     "x",
+     "y",
+     "scale"
+    ],
+    "type": "object"
+   },
+   "name": "pinch"
+  },
+  {
+   "description": "Two fingers around (x, y) in points (default: the screen's middle): kind=rotate turns them by degrees (positive: clockwise), as a map rotates; tap touches with both (zooms a map out); swipe moves both distance points towards direction. radius: each finger's distance from (x, y), default 60.",
+   "inputSchema": {
+    "properties": {
+     "degrees": {
+      "maximum": 360,
+      "minimum": -360,
+      "type": "number"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "direction": {
+      "enum": [
+       "up",
+       "down",
+       "left",
+       "right"
+      ],
+      "type": "string"
+     },
+     "distance": {
+      "maximum": 2000,
+      "minimum": 10,
+      "type": "number"
+     },
+     "duration": {
+      "maximum": 10,
+      "minimum": 0.05,
+      "type": "number"
+     },
+     "kind": {
+      "enum": [
+       "rotate",
+       "tap",
+       "swipe"
+      ],
+      "type": "string"
+     },
+     "radius": {
+      "maximum": 500,
+      "minimum": 10,
+      "type": "number"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     },
+     "x": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "y": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     }
+    },
+    "required": [
+     "kind"
+    ],
+    "type": "object"
+   },
+   "name": "two_finger_gesture"
+  },
+  {
+   "description": "Drag a slider's thumb (its ref from list_elements) to value percent of its range (0 its start, 100 its end) and say where it stopped. Its value must read as a percentage or a number in 0…1.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "ref": {
+      "description": "An element's ref from the last list_elements (e.g. e12), instead of x/y.",
+      "pattern": "^[eE][0-9]{1,6}$",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     },
+     "value": {
+      "maximum": 100,
+      "minimum": 0,
+      "type": "number"
+     }
+    },
+    "required": [
+     "ref",
+     "value"
+    ],
+    "type": "object"
+   },
+   "name": "set_slider"
+  },
+  {
+   "description": "Type text into the focused field (tap the field first). clear=true first empties the field (selects all its text and deletes it). submit=true presses Return afterwards. On an iPhone or iPad, a keyboard of another script (Russian, Greek…) is switched to a Latin one first, and the answer is an error when the field doesn't show the text (Return isn't pressed then). On an Apple Watch it taps the watch's keyboard (letters without accents, digits, spaces and the punctuation on its 123 and #+= keys), and submit taps Done. Never use for passcodes (set_automation).",
+   "inputSchema": {
+    "properties": {
+     "clear": {
+      "description": "Empty the field before typing.",
+      "type": "boolean"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "submit": {
+      "type": "boolean"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "text": {
+      "description": "May be empty with clear=true (just empty the field).",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "type": "object"
+   },
+   "name": "type_text"
+  },
+  {
+   "description": "Replace a text field's text in one call: taps the field (its ref from list_elements, x/y, or field: its label, placeholder, value or identifier), empties it and types text. submit=true presses Return afterwards. On an iPhone or iPad, a keyboard of another script is switched to a Latin one first, and the answer is an error when the field doesn't show the text afterwards (Return isn't pressed then). Never use for passcodes (set_automation).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "field": {
+      "description": "The field's label, placeholder, value or identifier, instead of ref or x/y.",
+      "type": "string"
+     },
+     "ref": {
+      "description": "An element's ref from the last list_elements (e.g. e12), instead of x/y.",
+      "pattern": "^[eE][0-9]{1,6}$",
+      "type": "string"
+     },
+     "submit": {
+      "type": "boolean"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "text": {
+      "description": "The field's new text (empty: just empty it).",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     },
+     "x": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     },
+     "y": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "type": "object"
+   },
+   "name": "fill"
+  },
+  {
+   "description": "Press a key: return, delete (backspace), forward_delete, tab, escape, space, up, down, left, right, home, end, page_up, page_down, or a–z / 0–9 with modifiers for a shortcut (in a text field: command+a selects all, command+c / x / v copy, cut, paste, command+z undoes). count repeats it (delete count=5 erases 5 characters; to empty a field use type_text clear=true). To type text use type_text.",
+   "inputSchema": {
+    "properties": {
+     "count": {
+      "description": "Default 1.",
+      "maximum": 200,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "key": {
+      "enum": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "a",
+       "b",
+       "c",
+       "d",
+       "delete",
+       "down",
+       "e",
+       "end",
+       "escape",
+       "f",
+       "forward_delete",
+       "g",
+       "h",
+       "home",
+       "i",
+       "j",
+       "k",
+       "l",
+       "left",
+       "m",
+       "n",
+       "o",
+       "p",
+       "page_down",
+       "page_up",
+       "q",
+       "r",
+       "return",
+       "right",
+       "s",
+       "space",
+       "t",
+       "tab",
+       "u",
+       "up",
+       "v",
+       "w",
+       "x",
+       "y",
+       "z"
+      ],
+      "type": "string"
+     },
+     "modifiers": {
+      "description": "Keys held during the press, e.g. [\"command\"].",
+      "items": {
+       "enum": [
+        "command",
+        "control",
+        "option",
+        "shift"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "key"
+    ],
+    "type": "object"
+   },
+   "name": "press_key"
+  },
+  {
+   "description": "Hide the on-screen keyboard (it covers the bottom of the screen while a field is being edited). The field keeps its text.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "hide_keyboard"
+  },
+  {
+   "description": "Press a hardware button. lock locks the device and only the user can unlock it (Face ID or passcode): press it only when asked. Android: lock is the power button (screen off; again to wake), siri the assistant; Back is go_back. Apple Watch: home presses the Digital Crown, lock the side button (Control Center), siri holds the crown, mute is an Ultra's Action button. Apple TV: select clicks the focused item, menu goes back, home is the TV button.",
+   "inputSchema": {
+    "properties": {
+     "button": {
+      "enum": [
+       "home",
+       "lock",
+       "volume_up",
+       "volume_down",
+       "mute",
+       "siri",
+       "select",
+       "menu",
+       "play_pause"
+      ],
+      "type": "string"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "button"
+    ],
+    "type": "object"
+   },
+   "name": "press_button"
+  },
+  {
+   "description": "Perform a system gesture: go_home, app_switcher, control_center, notification_center, spotlight, shake (the app in front gets a shake; an iPhone's or iPad's goes through AssistiveTouch, switched on for it and back). On Android: app_switcher opens Recents, control_center Quick Settings, notification_center the notifications, spotlight the search key. On an Apple Watch: go_home presses the Digital Crown, app_switcher presses it twice, control_center presses the side button; it has no spotlight.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "gesture": {
+      "enum": [
+       "go_home",
+       "app_switcher",
+       "control_center",
+       "notification_center",
+       "spotlight",
+       "shake"
+      ],
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "required": [
+     "gesture"
+    ],
+    "type": "object"
+   },
+   "name": "system_gesture"
+  },
+  {
+   "description": "Go back one screen: taps the screen's back button (the navigation bar's, or a Back button such as Safari's), else swipes in from the left edge as iOS does. To close a sheet or modal, tap its Close/Cancel/Done instead, or swipe it down. On Android it presses Back (which also closes the keyboard, a dialog or a menu).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "go_back"
+  },
+  {
+   "description": "Rotate the device: portrait, landscape_left, landscape_right, portrait_upside_down. An Apple Watch doesn't rotate; an iPhone's Home Screen and some apps stay upright.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "orientation": {
+      "enum": [
+       "portrait",
+       "landscape_left",
+       "landscape_right",
+       "portrait_upside_down"
+      ],
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "required": [
+     "orientation"
+    ],
+    "type": "object"
+   },
+   "name": "rotate"
+  },
+  {
+   "description": "Fold or unfold an iPhone Duo (or its simulator), as Xcode's Device Hub does: angle is the hinge in degrees (0 closed, 180 open flat), or posture closed, half_open (130°) or open. The device takes the angle in place of its hinge sensor while it's mirrored, apps see it, and it shows the screen that goes with it (opening past ~95° turns the inner screen on; it stays on until closed). Answers with the pose.",
+   "inputSchema": {
+    "properties": {
+     "angle": {
+      "maximum": 180,
+      "minimum": 0,
+      "type": "number"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "posture": {
+      "enum": [
+       "closed",
+       "half_open",
+       "open"
+      ],
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "fold"
+  },
+  {
+   "description": "Turn an Apple Watch's Digital Crown (a watch or a watch simulator): amount in points (about 60 per row of a list; not turns), positive moves down a list (as a swipe up does), negative up. For lists, pickers and zooming the apps; press_button home presses the crown.",
+   "inputSchema": {
+    "properties": {
+     "amount": {
+      "maximum": 2000,
+      "minimum": -2000,
+      "type": "number"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "required": [
+     "amount"
+    ],
+    "type": "object"
+   },
+   "name": "turn_crown"
+  },
+  {
+   "description": "Switch the whole device between light and dark mode (Settings › Display & Brightness), e.g. to check an app in both. Not an Apple Watch: watchOS is always dark.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "style": {
+      "enum": [
+       "light",
+       "dark"
+      ],
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "required": [
+     "style"
+    ],
+    "type": "object"
+   },
+   "name": "set_appearance"
+  },
+  {
+   "description": "Change the device's accessibility display settings, to check an app with them: text_size (Dynamic Type; large is the default; accessibility_* are the larger accessibility sizes, which also turns on Larger Accessibility Sizes), reduce_motion, increase_contrast, reduce_transparency, button_shapes (Show Borders), color_filter, liquid_glass_opacity (0 clear … 1 tinted; 0.5 default), voice_over (a tap then selects and a double tap activates; turn it off when done). Android has text_size (its font scale), reduce_motion and increase_contrast only. Not a watch simulator. Answers with the settings now. Set them back when done.",
+   "inputSchema": {
+    "properties": {
+     "button_shapes": {
+      "type": "boolean"
+     },
+     "color_filter": {
+      "enum": [
+       "off",
+       "grayscale",
+       "protanopia",
+       "deuteranopia",
+       "tritanopia"
+      ],
+      "type": "string"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "increase_contrast": {
+      "type": "boolean"
+     },
+     "liquid_glass_opacity": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+     },
+     "reduce_motion": {
+      "type": "boolean"
+     },
+     "reduce_transparency": {
+      "type": "boolean"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "text_size": {
+      "enum": [
+       "extra_small",
+       "small",
+       "medium",
+       "large",
+       "extra_large",
+       "extra_extra_large",
+       "extra_extra_extra_large",
+       "accessibility_medium",
+       "accessibility_large",
+       "accessibility_extra_large",
+       "accessibility_extra_extra_large",
+       "accessibility_extra_extra_extra_large"
+      ],
+      "type": "string"
+     },
+     "voice_over": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "name": "set_accessibility"
+  },
+  {
+   "description": "The whole device's language in one call; locale sets the region format, else the region stays. iOS restarts SpringBoard (~10–15 s, open apps close; a real iPhone/iPad locks, unlock as told, and takes only what it lists). Android 7+: at once. Set it back after.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "language": {
+      "description": "e.g. fr, pt-BR, zh-Hans",
+      "type": "string"
+     },
+     "locale": {
+      "description": "e.g. fr_FR",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "required": [
+     "language"
+    ],
+    "type": "object"
+   },
+   "name": "set_language"
+  },
+  {
+   "description": "Set the volume, 0–100 (iPhone/iPad: by its buttons, 16 steps).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "level": {
+      "maximum": 100,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "required": [
+     "level"
+    ],
+    "type": "object"
+   },
+   "name": "set_volume"
+  },
+  {
+   "description": "Wi-Fi or Bluetooth on or off (iPhone/iPad: via Settings, unlocked; never Wi-Fi off over Wi-Fi).",
+   "inputSchema": {
+    "properties": {
+     "bluetooth": {
+      "type": "boolean"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "wifi": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "name": "set_connectivity"
+  },
+  {
+   "description": "Make the status bar show what you give (for screenshots): time, battery_level, battery_state, wifi_bars, cellular_bars; what you leave out shows 9:41, a full battery and full signal (Device MCP's Clean Status Bar). clear=true shows the real one again. Simulators and Android (its demo mode) only: a real iPhone or iPad refuses status bar overrides.",
+   "inputSchema": {
+    "properties": {
+     "battery_level": {
+      "maximum": 100,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "battery_state": {
+      "enum": [
+       "draining",
+       "charging",
+       "charged"
+      ],
+      "type": "string"
+     },
+     "cellular_bars": {
+      "maximum": 4,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "clear": {
+      "type": "boolean"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "time": {
+      "description": "e.g. 9:41",
+      "pattern": "^[0-9]{1,2}:[0-9]{2}$",
+      "type": "string"
+     },
+     "wifi_bars": {
+      "maximum": 3,
+      "minimum": 0,
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "name": "set_status_bar"
+  },
+  {
+   "description": "Installed apps, the system's included. On Android, the apps with a launcher icon; on an Apple Watch, the watch's own apps.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "include_system": {
+      "description": "false: only the apps the user installed. Default true.",
+      "type": "boolean"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "list_apps"
+  },
+  {
+   "description": "Launch an app by bundle id (e.g. com.apple.Maps; on Android its package, e.g. com.android.settings) or by its name on the Home Screen (e.g. Maps, Settings, Safari, Chrome). A running app comes to the front as it is; relaunch=true restarts it. For one test launch (a running app relaunches): language and locale, arguments and environment for its process (UserDefaults overrides such as [\"-Flag\", \"YES\"], ProcessInfo); the whole device: set_language. Android takes language and locale only, kept as the app's own language. On an Apple Watch, names are the watch's own apps (its Maps is com.apple.NanoMaps; list_apps lists them).",
+   "inputSchema": {
+    "properties": {
+     "arguments": {
+      "description": "Launch arguments, in order.",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "bundle_id": {
+      "type": "string"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "environment": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Environment variables, e.g. {\"API_URL\": \"https://staging.example.com\"}.",
+      "type": "object"
+     },
+     "language": {
+      "description": "e.g. fr, pt-BR, zh-Hans (-AppleLanguages).",
+      "type": "string"
+     },
+     "locale": {
+      "description": "Region format, e.g. fr_FR, en_GB (-AppleLocale).",
+      "type": "string"
+     },
+     "name": {
+      "description": "The app's name, instead of bundle_id.",
+      "type": "string"
+     },
+     "relaunch": {
+      "type": "boolean"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "launch_app"
+  },
+  {
+   "description": "Running processes: pid, name, app bundle id; name filters.",
+   "inputSchema": {
+    "properties": {
+     "apps_only": {
+      "type": "boolean"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "list_processes"
+  },
+  {
+   "description": "Terminate a running app by bundle id.",
+   "inputSchema": {
+    "properties": {
+     "bundle_id": {
+      "type": "string"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "required": [
+     "bundle_id"
+    ],
+    "type": "object"
+   },
+   "name": "terminate_app"
+  },
+  {
+   "description": "Install an .app or .ipa from a path on this Mac (a simulator takes an .app built for the simulator; an Android emulator an .apk).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "type": "object"
+   },
+   "name": "install_app"
+  },
+  {
+   "description": "Uninstall an app by bundle id.",
+   "inputSchema": {
+    "properties": {
+     "bundle_id": {
+      "type": "string"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "required": [
+     "bundle_id"
+    ],
+    "type": "object"
+   },
+   "name": "uninstall_app"
+  },
+  {
+   "description": "Open the Settings app: at a page (privacy_* list the apps that asked for that permission, with their switches), or at an app's own page (app: its bundle id or name; its permissions, notifications…). Without either, where Settings was left. On Android, Settings' own screens (an app's App info for app). An Apple Watch's Settings opens without a page (none has a link).",
+   "inputSchema": {
+    "properties": {
+     "app": {
+      "description": "An app's bundle id or name, for its page in Settings.",
+      "type": "string"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "page": {
+      "enum": [
+       "about",
+       "accessibility",
+       "battery",
+       "bluetooth",
+       "camera",
+       "cellular",
+       "control_center",
+       "date_time",
+       "device_management",
+       "display",
+       "focus",
+       "general",
+       "keyboard",
+       "language_region",
+       "location",
+       "notifications",
+       "personal_hotspot",
+       "privacy",
+       "privacy_calendars",
+       "privacy_camera",
+       "privacy_contacts",
+       "privacy_motion",
+       "privacy_photos",
+       "privacy_reminders",
+       "privacy_tracking",
+       "safari",
+       "screen_time",
+       "siri",
+       "software_update",
+       "sounds",
+       "vpn",
+       "wallpaper",
+       "wifi"
+      ],
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "open_settings"
+  },
+  {
+   "description": "Open a URL or deep link on the device (https: in Safari, an app's own scheme in that app; maps://?q=coffee, tel:, sms:, mailto:, calshow:, x-apple-reminderkit:). Says so when the screen didn't change afterwards.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "type": "object"
+   },
+   "name": "open_url"
+  },
+  {
+   "description": "Build an app from this Mac for the device, install it and launch it. An iPhone, iPad or iOS Simulator builds an Xcode project: project_path is a folder, .xcodeproj or .xcworkspace, scheme its scheme. An Android device or emulator builds an Android Studio (Gradle) project: project_path is the folder with gradlew (a Flutter or React Native project's folder works too), module its app module (app by default), scheme a product flavor. One build runs at a time, whichever device it's for.",
+   "inputSchema": {
+    "properties": {
+     "configuration": {
+      "description": "Debug (default) or Release",
+      "type": "string"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "module": {
+      "description": "Android only: the app module (default app)",
+      "type": "string"
+     },
+     "project_path": {
+      "type": "string"
+     },
+     "scheme": {
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "required": [
+     "project_path"
+    ],
+    "type": "object"
+   },
+   "name": "build_and_run"
+  },
+  {
+   "description": "Simulate the device's GPS location (degrees): Maps, Weather and every app see it. It stays until clear_location, or until Device MCP's session with the device ends (an Android emulator keeps it until changed). A simulator also takes scenario: one of its own moving routes (City Run, City Bicycle Ride, Freeway Drive…; a wrong name lists them).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "gpx": {
+      "description": "A .gpx file on this Mac to follow.",
+      "type": "string"
+     },
+     "latitude": {
+      "maximum": 90,
+      "minimum": -90,
+      "type": "number"
+     },
+     "longitude": {
+      "maximum": 180,
+      "minimum": -180,
+      "type": "number"
+     },
+     "scenario": {
+      "description": "A simulator's location scenario, instead of latitude/longitude.",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "set_location"
+  },
+  {
+   "description": "Stop simulating the location: an iPhone/iPad or iOS Simulator returns to its normal location source. An Android emulator has no real GPS; it resets to its default location (37.4220, -122.0841).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "clear_location"
+  },
+  {
+   "description": "The text on the device's clipboard (what was copied last), and whether it holds an image. The user approves it in Device MCP (Universal Clipboard may have put what they copied on their Mac there). An Apple Watch has no clipboard.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "get_clipboard"
+  },
+  {
+   "description": "Put text on the device's clipboard, e.g. to paste it into a field (long-press it › Paste, or press_key v with modifiers [command]). The user approves it in Device MCP: with Universal Clipboard it replaces what they copied on their Mac too. iOS may ask the user before an app pastes it. An Apple Watch has no clipboard.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "type": "object"
+   },
+   "name": "set_clipboard"
+  },
+  {
+   "description": "Crash reports on the device, newest first (also spins, logs and diagnostics with kind). Each line ends with the report's path for get_crash. On Android: the crashes in its crash log (app exceptions and native crashes).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "kind": {
+      "description": "Default crash.",
+      "enum": [
+       "crash",
+       "spin",
+       "log",
+       "diagnostic",
+       "all"
+      ],
+      "type": "string"
+     },
+     "limit": {
+      "description": "Default 30.",
+      "maximum": 500,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "process": {
+      "description": "Only reports of this app: its process name or bundle id.",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "list_crashes"
+  },
+  {
+   "description": "A crash report: what crashed, why (exception, termination reason) and the crashed thread's stack, symbolicated when the app was built with build_and_run. Give path (from list_crashes) or process (its newest crash). The full report is saved on this Mac; its path is in the answer.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "full": {
+      "description": "Return the whole report instead of the summary (long).",
+      "type": "boolean"
+     },
+     "path": {
+      "description": "The report's path from list_crashes.",
+      "type": "string"
+     },
+     "process": {
+      "description": "Instead of path: the newest crash of this app (process name or bundle id).",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "get_crash"
+  },
+  {
+   "description": "Download an app's data container (Documents, Library, tmp, SystemData) to this Mac as an .xcappdata package, like Xcode does. Only apps installed for development (from Xcode or build_and_run) share theirs.",
+   "inputSchema": {
+    "properties": {
+     "bundle_id": {
+      "type": "string"
+     },
+     "destination": {
+      "description": "Folder on this Mac (default: Device MCP's cache).",
+      "type": "string"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "required": [
+     "bundle_id"
+    ],
+    "type": "object"
+   },
+   "name": "download_app_container"
+  },
+  {
+   "description": "Web views you can inspect on an iPhone, iPad or iOS Simulator, as Safari's Develop menu lists them: Safari's tabs and running apps' WKWebViews with isInspectable = true. Each line: id (for inspect_webview_element), kind, app, title, URL.",
+   "inputSchema": {
+    "properties": {
+     "bundle_id": {
+      "description": "Only this app's (bundle id or name).",
+      "type": "string"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "list_webviews"
+  },
+  {
+   "description": "Measure what a CSS selector matches in a web view, read-only, as JSON: rect (CSS px in the viewport), inline style, computed styles, scroll and client sizes. webViewGone: the web view closed (list_webviews again); notFound: nothing matches.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "max_elements": {
+      "description": "Default 10.",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "properties": {
+      "description": "Computed styles (CSS names). Default: what sizes and places the box.",
+      "items": {
+       "pattern": "^-{0,2}[A-Za-z][A-Za-z0-9-]*$",
+       "type": "string"
+      },
+      "maxItems": 40,
+      "type": "array"
+     },
+     "selector": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "target_id": {
+      "description": "From list_webviews, e.g. 5187.1.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "target_id",
+     "selector"
+    ],
+    "type": "object"
+   },
+   "name": "inspect_webview_element"
+  },
+  {
+   "description": "Open Safari's Web Inspector on a web view in a Device MCP window, for the user to inspect it (when they ask). inspect_webview_element keeps working while it's open.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "target_id": {
+      "description": "From list_webviews.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "target_id"
+    ],
+    "type": "object"
+   },
+   "name": "open_web_inspector"
+  },
+  {
+   "description": "An app's data container (development apps; Android: debuggable ones): list a folder at path, download the file at path to destination on this Mac (overwrite=true replaces), upload source to path.",
+   "inputSchema": {
+    "properties": {
+     "action": {
+      "enum": [
+       "list",
+       "download",
+       "upload"
+      ],
+      "type": "string"
+     },
+     "bundle_id": {
+      "type": "string"
+     },
+     "destination": {
+      "type": "string"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "overwrite": {
+      "type": "boolean"
+     },
+     "path": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "required": [
+     "action",
+     "bundle_id"
+    ],
+    "type": "object"
+   },
+   "name": "app_files"
+  },
+  {
+   "description": "The system log for seconds (default 5); process (app or process name) and contains filter it. capture=start before steps (its filters hold for the stop), capture=stop after: what they logged.",
+   "inputSchema": {
+    "properties": {
+     "capture": {
+      "enum": [
+       "start",
+       "stop"
+      ],
+      "type": "string"
+     },
+     "contains": {
+      "type": "string"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "max_lines": {
+      "maximum": 5000,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "process": {
+      "type": "string"
+     },
+     "seconds": {
+      "maximum": 300,
+      "minimum": 1,
+      "type": "number"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "get_device_log"
+  },
+  {
+   "description": "Ask the user to do something on the device that you must not or cannot do (Face ID, Touch ID, passcode, Apple Account password, Allow VPN/profile). Shows it in Device MCP (and a Mac notification) and waits until the user clicks Done or the timeout passes, unless the user lets Device MCP do it for them (its answer says what it did); asked while the device is locked, it also ends once the user unlocks it. A Lock Screen no passcode locks (none set, or Face ID already unlocked it) Device MCP opens itself with Home, and says so at once. A passcode the user gives you: see set_automation. If your call ends without an answer (interrupted), call it again: it says at once if the user finished meanwhile.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "reason": {
+      "description": "What the user should do, in one short sentence under 100 characters (about what the Mac notification shows), e.g. \"Install and trust the Proxyman CA profile in Settings.\" Write any longer steps in your message to the user before calling.",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "timeout_seconds": {
+      "description": "Default 300",
+      "maximum": 3600,
+      "minimum": 0,
+      "type": "number"
+     }
+    },
+    "required": [
+     "reason"
+    ],
+    "type": "object"
+   },
+   "name": "request_human_action"
+  },
+  {
+   "description": "Save a device passcode the user gives you (4–10 digits on a paired Apple Watch) or an Android PIN in Keychain for request_human_action. Never type or tap it yourself (logged) or read it from a screen. Offer this or Device MCP › Settings › Automation with Always Allow. Call only with consent. Sets Automation (default always_allow, always_ask turns it off).",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "mode": {
+      "enum": [
+       "always_ask",
+       "until_quit",
+       "always_allow"
+      ],
+      "type": "string"
+     },
+     "passcode": {
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "set_automation"
+  },
+  {
+   "description": "Answer the alert on screen, such as a permission request (location, notifications, camera, photos, contacts, tracking…) or an app's alert: action=accept taps its allowing button (Allow While Using App, Allow, Allow Full Access, OK, Continue…), dismiss its refusing one (Don't Allow, Ask App Not to Track, Not Now, Cancel…), in English and a dozen other languages; button names the one to tap instead. Never for a passcode, Face ID, Apple Account, Allow Paste or purchase prompt: those are the user's (request_human_action).",
+   "inputSchema": {
+    "properties": {
+     "action": {
+      "enum": [
+       "accept",
+       "dismiss"
+      ],
+      "type": "string"
+     },
+     "button": {
+      "description": "The button's text, instead of action.",
+      "type": "string"
+     },
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "handle_alert"
+  },
+  {
+   "description": "Wait until text appears on screen (an element's label, value or identifier, else text read off the screen), e.g. after a tap that loads; gone=true waits until it disappears (a spinner, \"Loading…\"). Answers as soon as it does.",
+   "inputSchema": {
+    "properties": {
+     "device": {
+      "pattern": "^$|\\S",
+      "type": "string"
+     },
+     "gone": {
+      "type": "boolean"
+     },
+     "target": {
+      "pattern": "\\S",
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "timeout_seconds": {
+      "description": "Default 10.",
+      "maximum": 60,
+      "minimum": 0,
+      "type": "number"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "type": "object"
+   },
+   "name": "wait_for"
+  },
+  {
+   "description": "Wait for a number of seconds (max 30), e.g. for an app to load.",
+   "inputSchema": {
+    "properties": {
+     "seconds": {
+      "maximum": 30,
+      "minimum": 0,
+      "type": "number"
+     }
+    },
+    "required": [
+     "seconds"
+    ],
+    "type": "object"
+   },
+   "name": "wait"
+  },
+  {
+   "description": "The Device MCP license on this Mac: Free, or its plan, a masked key, seats in use and which versions it covers. Free has every tool but build_and_run, install_app, view_hierarchy and canvas, mirrors one device at a time, and gives agents 15 minutes each time Device MCP runs (the minutes left).",
+   "inputSchema": {
+    "properties": {},
+    "type": "object"
+   },
+   "name": "get_license"
+  },
+  {
+   "description": "Activate a Device MCP license key on this Mac, as Get PRO License… › Activate does: it takes one of the license's seats and unlocks Pro. Only with a key the user gave you.",
+   "inputSchema": {
+    "properties": {
+     "license_key": {
+      "description": "The key from the purchase email (DEVICEMCP-…).",
+      "type": "string"
+     }
+    },
+    "required": [
+     "license_key"
+    ],
+    "type": "object"
+   },
+   "name": "activate_license"
+  },
+  {
+   "description": "Deactivate Device MCP Pro on this Mac, as the PRO License window's Deactivate does: its seat is freed for another Mac, and Pro features lock until a license is activated again. The user approves it in Device MCP every time. Only when the user asks.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object"
+   },
+   "name": "remove_license"
+  },
+  {
+   "description": "Report a bug in Device MCP: opens GitHub's New Issue page on Device MCP's public issue tracker (https://github.com/ProxymanApp/device-mcp-issues-tracker) in the user's browser, filled in with your report and this Mac's and the devices' setup (versions and models only). The user reviews it and submits it from their own GitHub account. Write it for Device MCP's developers: what you did (tools and arguments), what happened (the exact error), what you expected. No personal data: no names, emails, phone numbers, license keys, paths or what's on the user's screen. Device MCP also removes the names, UDIDs, paths, emails and license key it knows of.",
+   "inputSchema": {
+    "properties": {
+     "description": {
+      "description": "What happened, with the exact error text.",
+      "type": "string"
+     },
+     "expected": {
+      "description": "What should have happened (optional).",
+      "type": "string"
+     },
+     "steps": {
+      "description": "How to make it happen again (optional).",
+      "type": "string"
+     },
+     "title": {
+      "description": "One line: what's wrong.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "description"
+    ],
+    "type": "object"
+   },
+   "name": "report_bug"
+  },
+  {
+   "description": "Device MCP's version, mode (headless: no window, so show the user screenshots), MCP server, plan, mirrors, pending requests, settings.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object"
+   },
+   "name": "get_app_info"
+  },
+  {
+   "description": "Change Device MCP's General and Privacy settings (get_app_info lists them), only when the user asks.",
+   "inputSchema": {
+    "properties": {
+     "alert_when_device_needs_you": {
+      "type": "boolean"
+     },
+     "auto_mirror": {
+      "type": "boolean"
+     },
+     "clean_status_bar": {
+      "type": "boolean"
+     },
+     "connection": {
+      "enum": [
+       "automatic",
+       "usb",
+       "wifi"
+      ],
+      "type": "string"
+     },
+     "install_updates": {
+      "type": "boolean"
+     },
+     "recording_format": {
+      "enum": [
+       "mp4",
+       "mov"
+      ],
+      "type": "string"
+     },
+     "recording_touches": {
+      "type": "boolean"
+     },
+     "share_analytics": {
+      "type": "boolean"
+     },
+     "share_crash_reports": {
+      "type": "boolean"
+     },
+     "show_device_frame": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "name": "set_app_settings"
+  },
+  {
+   "description": "Xcode and Android Studio projects on this Mac (the Build tab's list), newest first, with the path build_and_run takes.",
+   "inputSchema": {
+    "properties": {
+     "kind": {
+      "enum": [
+       "xcode",
+       "android"
+      ],
+      "type": "string"
+     },
+     "limit": {
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "name": "list_projects"
+  },
+  {
+   "description": "If the user asks (or to delete your own): duplicate, wipe_data (erase data) or delete (to Trash) a shut-down Android emulator; wipes and others' deletes ask the user.",
+   "inputSchema": {
+    "properties": {
+     "action": {
+      "enum": [
+       "duplicate",
+       "wipe_data",
+       "delete"
+      ],
+      "type": "string"
+     },
+     "emulator": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "emulator",
+     "action"
+    ],
+    "type": "object"
+   },
+   "name": "manage_emulator"
+  },
+  {
+   "description": "Anonymous diagnostics zip (versions, models, settings, log) for support. path: absolute .zip or folder; default ~/Library/Logs/DeviceMCP.",
+   "inputSchema": {
+    "properties": {
+     "path": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "export_diagnostics"
+  },
+  {
+   "description": "Device MCP's canvas: devices side by side in its window. list; add or remove devices (names or UDIDs; add shows it); arrange; screenshot: several devices' screens in one image (devices, else the canvas's), with each screen's rect. Device MCP Pro.",
+   "inputSchema": {
+    "properties": {
+     "action": {
+      "enum": [
+       "list",
+       "add",
+       "remove",
+       "arrange",
+       "screenshot"
+      ],
+      "type": "string"
+     },
+     "devices": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "type": "object"
+   },
+   "name": "canvas"
+  },
+  {
+   "description": "Run several tools in one call, in order, to save round trips: e.g. fill, fill, tap_text \"Sign In\", wait_for \"Welcome\", take_screenshot. commands: [{\"tool\": \"tap\", \"arguments\": {\"ref\": \"e12\"}}, …], at most 30. Stops at the first step that fails unless stop_on_error=false. Answers with each step's result (screenshots included) and, with then, the screen after the last step (steps before it don't wait for the screen); an error when a step failed, saying whether it sent anything. Each tool still asks for the user's approval where it would on its own.",
+   "inputSchema": {
+    "properties": {
+     "commands": {
+      "items": {
+       "properties": {
+        "arguments": {
+         "description": "That tool's arguments (null also means no arguments).",
+         "type": [
+          "object",
+          "null"
+         ]
+        },
+        "tool": {
+         "description": "A Device MCP tool's name.",
+         "type": "string"
+        }
+       },
+       "required": [
+        "tool"
+       ],
+       "type": "object"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "type": "array"
+     },
+     "stop_on_error": {
+      "description": "Default true.",
+      "type": "boolean"
+     },
+     "then": {
+      "description": "Also answer with the screen after it (see tap).",
+      "enum": [
+       "none",
+       "changes",
+       "elements"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "commands"
+    ],
+    "type": "object"
+   },
+   "name": "batch_commands"
+  }
+ ]
+}

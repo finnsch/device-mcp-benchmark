@@ -1,0 +1,77 @@
+[rocketsim] rebooting the Simulator
+[rocketsim] condition {"deviceHubAsked":false,"deviceHubRunning":false,"simulator":"headless (simctl boot, no Device Hub)"}
+[rocketsim] version 17.0.0 (346)
+[rocketsim] setup: ok 0 ms, 0 tok
+[rocketsim] warmup: ok 205 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #0: ok 36 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #1: ok 31 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #2: ok 32 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #3: ok 29 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #4: ok 26 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #5: ok 30 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #6: ok 28 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #7: ok 25 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #8: ok 25 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #9: ok 25 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #10: ok 24 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #11: ok 27 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #12: ok 25 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #13: ok 28 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #14: ok 25 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #15: ok 26 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #16: ok 25 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #17: ok 26 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #18: ok 25 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] read #19: ok 25 ms, 50 tok {"sawSignIn":true,"sawEmail":true}
+[rocketsim] tap #0: ok 292 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #1: ok 290 ms, 30 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #2: ok 359 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #3: ok 360 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #4: ok 298 ms, 30 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #5: ok 298 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #6: ok 305 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #7: ok 291 ms, 32 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #8: ok 323 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #9: ok 306 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #10: ok 345 ms, 33 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #11: ok 313 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #12: ok 296 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #13: ok 307 ms, 33 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #14: ok 328 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #15: ok 305 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #16: ok 296 ms, 33 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #17: ok 362 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #18: ok 307 ms, 13 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] tap #19: ok 299 ms, 33 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[rocketsim] type #0: ok 1399 ms, 12 tok {"fieldShowsText":true}
+[rocketsim] type #1: ok 1226 ms, 12 tok {"fieldShowsText":true}
+[rocketsim] type #2: ok 1230 ms, 32 tok {"fieldShowsText":true}
+[rocketsim] type #3: ok 1251 ms, 12 tok {"fieldShowsText":true}
+[rocketsim] type #4: ok 1311 ms, 12 tok {"fieldShowsText":true}
+[rocketsim] type #5: ok 1249 ms, 12 tok {"fieldShowsText":true}
+[rocketsim] type #6: ok 1235 ms, 12 tok {"fieldShowsText":true}
+[rocketsim] type #7: ok 1261 ms, 12 tok {"fieldShowsText":true}
+[rocketsim] type #8: ok 1287 ms, 12 tok {"fieldShowsText":true}
+[rocketsim] type #9: ok 1246 ms, 12 tok {"fieldShowsText":true}
+[rocketsim] flow #0: ok 2371 ms, 181 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[rocketsim] flow #1: ok 2311 ms, 161 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[rocketsim] flow #2: ok 2386 ms, 161 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[rocketsim] flow #3: ok 2416 ms, 181 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[rocketsim] flow #4: ok 2382 ms, 161 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[rocketsim] flow #5: ok 2321 ms, 161 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[rocketsim] flow #6: ok 2326 ms, 181 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[rocketsim] flow #7: ok 2333 ms, 161 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[rocketsim] flow #8: ok 2404 ms, 161 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[rocketsim] flow #9: ok 2353 ms, 181 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[rocketsim] flow-batch #0: ok 2153 ms, 160 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[rocketsim] flow-batch #1: ok 2096 ms, 160 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[rocketsim] flow-batch #2: ok 2835 ms, 160 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[rocketsim] flow-batch #3: ok 2073 ms, 160 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[rocketsim] flow-batch #4: ok 2170 ms, 160 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[rocketsim] flow-batch #5: ok 2263 ms, 160 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[rocketsim] flow-batch #6: ok 2278 ms, 160 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[rocketsim] flow-batch #7: ok 2066 ms, 160 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[rocketsim] flow-batch #8: ok 2136 ms, 160 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[rocketsim] flow-batch #9: ok 2099 ms, 160 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[rocketsim] quick {"warmup":{"n":1,"ok":1,"medianMs":205.383958,"p90Ms":205.383958,"medianTokens":50},"read":{"n":20,"ok":20,"medianMs":25.953333,"p90Ms":31.268167,"medianTokens":50},"tap":{"n":20,"ok":20,"medianMs":305.83887500000003,"p90Ms":359.008958,"medianTokens":13},"type":{"n":10,"ok":10,"medianMs":1249.9559375,"p90Ms":1310.685625,"medianTokens":12},"flow":{"n":10,"ok":10,"medianMs":2362.071458,"p90Ms":2404.080126,"medianTokens":161},"flowBatch":{"n":10,"ok":10,"medianMs":2144.3617915000004,"p90Ms":2277.689752,"medianTokens":160}}
+[rocketsim] wrote bench/results/2026-12-22/r1/rocketsim.json

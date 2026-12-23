@@ -1,3 +1,5 @@
+> **This copy adds a Device MCP benchmark: see [DEVICE-MCP.md](DEVICE-MCP.md).** The text below is the upstream README.
+
 # simulator-use
 
 **The fastest, most token-efficient way for an AI agent to use the iOS Simulator.** simulator-use gives Claude Code, Codex, Cursor and any other MCP client a phone: it builds and runs your Xcode project, reads the screen as a few lines of text, taps and types by label, and runs your tests case by case. Its own native engine stays connected to the Simulator, so reading the whole screen takes about 250 ms and a tap goes out in under a millisecond, with no process started per call (AXe 2.0.4's command line, which starts one for each, took about 0.4 s a read or a tap in our November 2026 run). Free and open source (MIT), on any Mac with Xcode, and from Linux, Windows or a Mac without Xcode through a cloud iPhone.

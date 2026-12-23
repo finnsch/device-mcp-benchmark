@@ -1,0 +1,78 @@
+[device-mcp] rebooting the Simulator
+[device-mcp] condition {"deviceHubAsked":false,"deviceHubRunning":false,"simulator":"headless (simctl boot, no Device Hub)"}
+[device-mcp] version 1.16.0
+[device-mcp] server: 82 tools, 56967 chars of definitions, 9937 chars of instructions
+[device-mcp] setup: ok 980 ms, 164 tok
+[device-mcp] warmup: ok 193 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #0: ok 154 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #1: ok 7 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #2: ok 6 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #3: ok 7 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #4: ok 7 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #5: ok 7 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #6: ok 7 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #7: ok 7 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #8: ok 6 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #9: ok 6 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #10: ok 6 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #11: ok 5 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #12: ok 7 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #13: ok 5 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #14: ok 6 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #15: ok 4 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #16: ok 4 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #17: ok 4 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #18: ok 4 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] read #19: ok 6 ms, 153 tok {"sawSignIn":true,"sawEmail":true}
+[device-mcp] tap #0: ok 208 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #1: ok 383 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #2: ok 324 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #3: ok 367 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #4: ok 404 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #5: ok 324 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #6: ok 408 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #7: ok 398 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #8: ok 393 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #9: ok 400 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #10: ok 373 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #11: ok 381 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #12: ok 395 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #13: ok 419 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #14: ok 396 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #15: ok 421 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #16: ok 383 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #17: ok 265 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #18: ok 441 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] tap #19: ok 357 ms, 11 tok {"appSawTap":true,"reportsChange":false,"returnsImage":false}
+[device-mcp] type #0: ok 4154 ms, 15 tok {"fieldShowsText":true}
+[device-mcp] type #1: ok 3932 ms, 15 tok {"fieldShowsText":true}
+[device-mcp] type #2: ok 3952 ms, 15 tok {"fieldShowsText":true}
+[device-mcp] type #3: ok 3913 ms, 15 tok {"fieldShowsText":true}
+[device-mcp] type #4: ok 3934 ms, 15 tok {"fieldShowsText":true}
+[device-mcp] type #5: ok 3959 ms, 15 tok {"fieldShowsText":true}
+[device-mcp] type #6: ok 3964 ms, 15 tok {"fieldShowsText":true}
+[device-mcp] type #7: ok 3953 ms, 15 tok {"fieldShowsText":true}
+[device-mcp] type #8: ok 3947 ms, 15 tok {"fieldShowsText":true}
+[device-mcp] type #9: ok 3932 ms, 15 tok {"fieldShowsText":true}
+[device-mcp] flow #0: ok 9555 ms, 437 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[device-mcp] flow #1: ok 8633 ms, 437 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[device-mcp] flow #2: ok 11556 ms, 437 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[device-mcp] flow #3: ok 11582 ms, 437 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[device-mcp] flow #4: ok 11540 ms, 437 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[device-mcp] flow #5: ok 11499 ms, 437 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[device-mcp] flow #6: ok 9649 ms, 437 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[device-mcp] flow #7: ok 11672 ms, 437 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[device-mcp] flow #8: ok 11473 ms, 437 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[device-mcp] flow #9: ok 9466 ms, 437 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[device-mcp] flow-batch #0: ok 9630 ms, 444 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[device-mcp] flow-batch #1: ok 9515 ms, 444 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[device-mcp] flow-batch #2: ok 11579 ms, 444 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[device-mcp] flow-batch #3: ok 8494 ms, 444 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[device-mcp] flow-batch #4: ok 9541 ms, 444 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[device-mcp] flow-batch #5: ok 12598 ms, 444 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[device-mcp] flow-batch #6: ok 9464 ms, 444 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[device-mcp] flow-batch #7: ok 8392 ms, 444 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[device-mcp] flow-batch #8: ok 11537 ms, 444 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[device-mcp] flow-batch #9: ok 9547 ms, 444 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[device-mcp] quick {"warmup":{"n":1,"ok":1,"medianMs":193.277458,"p90Ms":193.277458,"medianTokens":153},"read":{"n":20,"ok":20,"medianMs":6.2348955,"p90Ms":7.211917,"medianTokens":153},"tap":{"n":20,"ok":20,"medianMs":388.32397949999995,"p90Ms":419.060917,"medianTokens":11},"type":{"n":10,"ok":10,"medianMs":3949.270167,"p90Ms":3964.032583,"medianTokens":15},"flow":{"n":10,"ok":10,"medianMs":11486.0509375,"p90Ms":11582.24279,"medianTokens":437},"flowBatch":{"n":10,"ok":10,"medianMs":9544.405666999999,"p90Ms":11579.34325,"medianTokens":444}}
+[device-mcp] wrote bench/results/2026-12-22-then/p2-none/device-mcp.json

@@ -1,0 +1,5213 @@
+{
+ "tool": "rocketsim",
+ "label": null,
+ "name": "RocketSim",
+ "interface": "cli",
+ "startedAt": "2026-12-22T16:56:45.913Z",
+ "counts": {
+  "reads": 20,
+  "taps": 20,
+  "types": 10,
+  "flows": 10
+ },
+ "notes": [
+  "RocketSim has no MCP server: each step is one `rocketsim` process talking to the running RocketSim app, timed from spawn to exit; its output is what the agent reads.",
+  "Targets are chosen by accessibility identifier with `--screen latest`, as the bundled skill advises; a batch is `rocketsim do --step ...`.",
+  "After each app relaunch the harness's untimed reset also runs `rocketsim wait element`, because the first seconds after a launch read as an empty screen."
+ ],
+ "ops": [
+  {
+   "op": "setup",
+   "ok": true,
+   "error": null,
+   "wallMs": 0.027417,
+   "ms": 0,
+   "calls": [],
+   "tokens": 0
+  },
+  {
+   "op": "warmup",
+   "ok": true,
+   "error": null,
+   "wallMs": 305.782917,
+   "ms": 305.62625,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 305.62625,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 0,
+   "ok": true,
+   "error": null,
+   "wallMs": 36.834334,
+   "ms": 36.774,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 36.774,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 1,
+   "ok": true,
+   "error": null,
+   "wallMs": 31.217208,
+   "ms": 31.186042,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 31.186042,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 2,
+   "ok": true,
+   "error": null,
+   "wallMs": 28.546208,
+   "ms": 28.498583,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 28.498583,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 3,
+   "ok": true,
+   "error": null,
+   "wallMs": 27.143334,
+   "ms": 27.112167,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 27.112167,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 4,
+   "ok": true,
+   "error": null,
+   "wallMs": 25.374209,
+   "ms": 25.349,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 25.349,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 5,
+   "ok": true,
+   "error": null,
+   "wallMs": 24.955709,
+   "ms": 24.929,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 24.929,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 6,
+   "ok": true,
+   "error": null,
+   "wallMs": 25.991875,
+   "ms": 25.953334,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 25.953334,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 7,
+   "ok": true,
+   "error": null,
+   "wallMs": 24.814042,
+   "ms": 24.786958,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 24.786958,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 8,
+   "ok": true,
+   "error": null,
+   "wallMs": 25.384084,
+   "ms": 25.361875,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 25.361875,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 9,
+   "ok": true,
+   "error": null,
+   "wallMs": 24.982,
+   "ms": 24.963042,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 24.963042,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 10,
+   "ok": true,
+   "error": null,
+   "wallMs": 25.473625,
+   "ms": 25.453083,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 25.453083,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 11,
+   "ok": true,
+   "error": null,
+   "wallMs": 25.289875,
+   "ms": 25.271209,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 25.271209,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 12,
+   "ok": true,
+   "error": null,
+   "wallMs": 25.271375,
+   "ms": 25.253584,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 25.253584,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 13,
+   "ok": true,
+   "error": null,
+   "wallMs": 24.771541,
+   "ms": 24.754208,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 24.754208,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 14,
+   "ok": true,
+   "error": null,
+   "wallMs": 25.641,
+   "ms": 25.622125,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 25.622125,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 15,
+   "ok": true,
+   "error": null,
+   "wallMs": 25.430875,
+   "ms": 25.412667,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 25.412667,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 16,
+   "ok": true,
+   "error": null,
+   "wallMs": 25.918875,
+   "ms": 25.900209,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 25.900209,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 17,
+   "ok": true,
+   "error": null,
+   "wallMs": 24.406,
+   "ms": 24.387875,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 24.387875,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 18,
+   "ok": true,
+   "error": null,
+   "wallMs": 25.912083,
+   "ms": 25.895083,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 25.895083,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "read",
+   "i": 19,
+   "ok": true,
+   "error": null,
+   "wallMs": 26.525666,
+   "ms": 26.503875,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 26.503875,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #2\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 200,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 50,
+   "verify": {
+    "sawSignIn": true,
+    "sawEmail": true
+   }
+  },
+  {
+   "op": "tap",
+   "i": 0,
+   "ok": true,
+   "error": null,
+   "wallMs": 293.157166,
+   "ms": 293.020208,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 293.020208,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 234.076083,
+    "ms": 234.030125,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 234.030125,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #6\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 200,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 50,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 1,
+   "ok": true,
+   "error": null,
+   "wallMs": 294.414542,
+   "ms": 294.36,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 294.36,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n!flow 2 steps recorded; save with: rocketsim flow save --name <name>\n",
+     "chars": 119,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 30,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 251.089292,
+    "ms": 251.031708,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 251.031708,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #13\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 2,
+   "ok": true,
+   "error": null,
+   "wallMs": 288.117416,
+   "ms": 288.031083,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 288.031083,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 247.68675,
+    "ms": 247.635375,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 247.635375,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #20\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 3,
+   "ok": true,
+   "error": null,
+   "wallMs": 291.951416,
+   "ms": 291.893375,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 291.893375,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 255.569625,
+    "ms": 255.525792,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 255.525792,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #27\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 4,
+   "ok": true,
+   "error": null,
+   "wallMs": 289.736084,
+   "ms": 289.629916,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 289.629916,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n!flow 5 steps recorded; save with: rocketsim flow save --name <name>\n",
+     "chars": 119,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 30,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 249.869042,
+    "ms": 249.793084,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 249.793084,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #34\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 5,
+   "ok": true,
+   "error": null,
+   "wallMs": 286.365625,
+   "ms": 286.305375,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 286.305375,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 252.812666,
+    "ms": 252.764375,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 252.764375,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #41\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 6,
+   "ok": true,
+   "error": null,
+   "wallMs": 291.572667,
+   "ms": 291.537416,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 291.537416,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 244.499583,
+    "ms": 244.45175,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 244.45175,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #48\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 7,
+   "ok": true,
+   "error": null,
+   "wallMs": 298.778042,
+   "ms": 298.717292,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 298.717292,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n!flow 8 steps recorded; save with: rocketsim flow save --name <name> --last 8\n",
+     "chars": 128,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 32,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 259.265791,
+    "ms": 259.212375,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 259.212375,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #53\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 8,
+   "ok": true,
+   "error": null,
+   "wallMs": 302.581458,
+   "ms": 302.538292,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 302.538292,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 254.1985,
+    "ms": 254.148917,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 254.148917,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #60\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 9,
+   "ok": true,
+   "error": null,
+   "wallMs": 301.927167,
+   "ms": 301.87125,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 301.87125,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 271.344958,
+    "ms": 271.284416,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 271.284416,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #67\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 10,
+   "ok": true,
+   "error": null,
+   "wallMs": 291.155208,
+   "ms": 291.10575,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 291.10575,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n!flow 11 steps recorded; save with: rocketsim flow save --name <name> --last 11\n",
+     "chars": 130,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 33,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 233.166166,
+    "ms": 233.111167,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 233.111167,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #74\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 11,
+   "ok": true,
+   "error": null,
+   "wallMs": 284.052417,
+   "ms": 284.003875,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 284.003875,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 209.741625,
+    "ms": 209.677875,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 209.677875,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #81\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 12,
+   "ok": true,
+   "error": null,
+   "wallMs": 278.455666,
+   "ms": 278.395541,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 278.395541,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 197.938625,
+    "ms": 197.914334,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 197.914334,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #88\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 13,
+   "ok": true,
+   "error": null,
+   "wallMs": 286.026458,
+   "ms": 285.950125,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 285.950125,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n!flow 14 steps recorded; save with: rocketsim flow save --name <name> --last 14\n",
+     "chars": 130,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 33,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 228.15,
+    "ms": 228.083792,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 228.083792,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #95\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 201,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 14,
+   "ok": true,
+   "error": null,
+   "wallMs": 287.008583,
+   "ms": 286.936167,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 286.936167,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 245.901,
+    "ms": 245.784083,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 245.784083,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #102\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 15,
+   "ok": true,
+   "error": null,
+   "wallMs": 288.47325,
+   "ms": 288.399542,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 288.399542,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 235.513667,
+    "ms": 235.454833,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 235.454833,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #109\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 16,
+   "ok": true,
+   "error": null,
+   "wallMs": 282.248709,
+   "ms": 282.173709,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 282.173709,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n!flow 17 steps recorded; save with: rocketsim flow save --name <name> --last 17\n",
+     "chars": 130,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 33,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 231.374708,
+    "ms": 231.290791,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 231.290791,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #116\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 17,
+   "ok": true,
+   "error": null,
+   "wallMs": 288.857166,
+   "ms": 288.791709,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 288.791709,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 238.949667,
+    "ms": 238.862458,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 238.862458,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #123\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 18,
+   "ok": true,
+   "error": null,
+   "wallMs": 285.707333,
+   "ms": 285.631208,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 285.631208,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 13,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 241.226166,
+    "ms": 241.148125,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 241.148125,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #130\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "tap",
+   "i": 19,
+   "ok": true,
+   "error": null,
+   "wallMs": 288.170542,
+   "ms": 288.094375,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 288.094375,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@e9603785\n+8|staticText|Invalid email or password\n!flow 20 steps recorded; save with: rocketsim flow save --name <name> --last 20\n",
+     "chars": 130,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 33,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 226.325375,
+    "ms": 226.263458,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 226.263458,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #135\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "appSawTap": true,
+    "reportsChange": true,
+    "returnsImage": false
+   }
+  },
+  {
+   "op": "type",
+   "i": 0,
+   "ok": true,
+   "error": null,
+   "wallMs": 1349.002125,
+   "ms": 1348.770666,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1348.770666,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 12,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 235.719334,
+    "ms": 235.666417,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 235.666417,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@8d78db35 #142\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 37.125708,
+    "ms": 37.099958,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "act",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 37.099958,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@f4c70efa #143 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||Password|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Not signed in||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 282,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 71,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 1,
+   "ok": true,
+   "error": null,
+   "wallMs": 1206.162625,
+   "ms": 1206.104375,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1206.104375,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 12,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 214.850834,
+    "ms": 214.801333,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 214.801333,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@abae9836 #149\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n13|radioButton|Login\n15|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 37.093875,
+    "ms": 37.06625,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "act",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 37.06625,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@f4c70efa #150 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||Password|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Not signed in||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 282,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 71,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 2,
+   "ok": true,
+   "error": null,
+   "wallMs": 1179.406584,
+   "ms": 1179.347708,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1179.347708,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n!flow 23 steps recorded; save with: rocketsim flow save --name <name> --last 23\n",
+     "chars": 126,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 32,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 198.624417,
+    "ms": 198.547583,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 198.547583,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@abae9836 #156\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n13|radioButton|Login\n15|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 40.671041,
+    "ms": 40.641792,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "act",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 40.641792,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@f4c70efa #157 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||Password|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Not signed in||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 282,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 71,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 3,
+   "ok": true,
+   "error": null,
+   "wallMs": 1197.021292,
+   "ms": 1196.972125,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1196.972125,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 12,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 203.8815,
+    "ms": 203.823,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 203.823,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@abae9836 #163\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n13|radioButton|Login\n15|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 37.146625,
+    "ms": 37.123,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "act",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 37.123,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@f4c70efa #164 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||Password|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Not signed in||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 282,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 71,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 4,
+   "ok": true,
+   "error": null,
+   "wallMs": 1215.343166,
+   "ms": 1215.271292,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1215.271292,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 12,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 228.925125,
+    "ms": 228.859083,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 228.859083,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@abae9836 #170\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n13|radioButton|Login\n15|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 49.095542,
+    "ms": 49.060167,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "act",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 49.060167,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@f4c70efa #171 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||Password|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Not signed in||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 282,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 71,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 5,
+   "ok": true,
+   "error": null,
+   "wallMs": 1179.437875,
+   "ms": 1179.383041,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1179.383041,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 12,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 205.242833,
+    "ms": 205.204583,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 205.204583,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@abae9836 #177\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n13|radioButton|Login\n15|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 41.886959,
+    "ms": 41.855333,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "act",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 41.855333,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@f4c70efa #178 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||Password|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Not signed in||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 282,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 71,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 6,
+   "ok": true,
+   "error": null,
+   "wallMs": 1195.605833,
+   "ms": 1195.536333,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1195.536333,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 12,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 206.842292,
+    "ms": 206.738,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 206.738,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@abae9836 #184\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n13|radioButton|Login\n15|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 40.699833,
+    "ms": 40.674167,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "act",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 40.674167,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@f4c70efa #185 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||Password|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Not signed in||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 282,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 71,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 7,
+   "ok": true,
+   "error": null,
+   "wallMs": 1210.795875,
+   "ms": 1210.719042,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1210.719042,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 12,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 210.607,
+    "ms": 210.541459,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 210.541459,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@abae9836 #191\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n13|radioButton|Login\n15|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 39.357708,
+    "ms": 39.331792,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "act",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 39.331792,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@f4c70efa #192 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||Password|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Not signed in||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 282,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 71,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 8,
+   "ok": true,
+   "error": null,
+   "wallMs": 1199.196042,
+   "ms": 1199.142583,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1199.142583,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 12,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 195.582458,
+    "ms": 195.518459,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 195.518459,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@abae9836 #198\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n13|radioButton|Login\n15|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 39.600459,
+    "ms": 39.573958,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "act",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 39.573958,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@f4c70efa #199 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||Password|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Not signed in||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 282,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 71,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "type",
+   "i": 9,
+   "ok": true,
+   "error": null,
+   "wallMs": 1215.934917,
+   "ms": 1215.886083,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1215.886083,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 12,
+   "prep": {
+    "op": "pre-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 202.401583,
+    "ms": 202.333458,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "nav",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 202.333458,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@abae9836 #203\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n13|radioButton|Login\n15|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 202,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 51,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "post": {
+    "op": "post-read",
+    "ok": true,
+    "error": null,
+    "wallMs": 39.175916,
+    "ms": 39.1495,
+    "calls": [
+     {
+      "kind": "cli",
+      "tool": "rocketsim elements",
+      "args": [
+       "elements",
+       "--agent",
+       "--agent-mode",
+       "act",
+       "--udid",
+       "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+      ],
+      "ms": 39.1495,
+      "isError": false,
+      "exitCode": 0,
+      "text": "@f4c70efa #204 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||Password|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Not signed in||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+      "chars": 282,
+      "images": [],
+      "stderrChars": 0
+     }
+    ],
+    "tokens": 71,
+    "verify": {
+     "sawSignIn": true,
+     "sawEmail": true
+    }
+   },
+   "verify": {
+    "fieldShowsText": true
+   }
+  },
+  {
+   "op": "flow",
+   "i": 0,
+   "ok": true,
+   "error": null,
+   "wallMs": 2233.351084,
+   "ms": 2232.536291,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 206.665416,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@abae9836 #208\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n13|radioButton|Login\n15|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1212.294125,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "secret1",
+      "--identifier",
+      "password",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 459.093083,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@b73b63cc\n~3|secureTextField|password|••••\n!flow 26 steps recorded; save with: rocketsim flow save --name <name> --last 26\n",
+     "chars": 123,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 318.578292,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca\n+8|staticText|Welcome, gary@example.com\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 35.905375,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #211 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 181,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 1,
+   "ok": true,
+   "error": null,
+   "wallMs": 2225.027542,
+   "ms": 2224.7559169999995,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 222.70625,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #217\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1189.127875,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "secret1",
+      "--identifier",
+      "password",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 453.874375,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@b73b63cc\n~3|secureTextField|password|••••\n",
+     "chars": 43,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 318.476167,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca\n+8|staticText|Welcome, gary@example.com\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 40.57125,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #220 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 161,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 2,
+   "ok": true,
+   "error": null,
+   "wallMs": 2304.158042,
+   "ms": 2303.90475,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 243.255542,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #226\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1181.691083,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "secret1",
+      "--identifier",
+      "password",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 539.766167,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@b73b63cc\n~3|secureTextField|password|••••\n",
+     "chars": 43,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 299.296833,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca\n+8|staticText|Welcome, gary@example.com\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 39.895125,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #229 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 161,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 3,
+   "ok": true,
+   "error": null,
+   "wallMs": 2288.74375,
+   "ms": 2288.3468329999996,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 238.011041,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #235\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1209.141958,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "secret1",
+      "--identifier",
+      "password",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 486.912917,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@b73b63cc\n~3|secureTextField|password|••••\n!flow 29 steps recorded; save with: rocketsim flow save --name <name> --last 29\n",
+     "chars": 123,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 314.883834,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca\n+8|staticText|Welcome, gary@example.com\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 39.397083,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #238 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 181,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 4,
+   "ok": true,
+   "error": null,
+   "wallMs": 2257.7195,
+   "ms": 2257.3689170000002,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 230.7635,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #244\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1207.110458,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "secret1",
+      "--identifier",
+      "password",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 475.550667,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@b73b63cc\n~3|secureTextField|password|••••\n",
+     "chars": 43,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 309.777292,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca\n+8|staticText|Welcome, gary@example.com\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 34.167,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #247 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 161,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 5,
+   "ok": true,
+   "error": null,
+   "wallMs": 2315.77475,
+   "ms": 2315.4846249999996,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 236.517625,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #253\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1228.51175,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "secret1",
+      "--identifier",
+      "password",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 496.997167,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@b73b63cc\n~3|secureTextField|password|••••\n",
+     "chars": 43,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 321.045625,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca\n+8|staticText|Welcome, gary@example.com\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 32.412458,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #256 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 161,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 6,
+   "ok": true,
+   "error": null,
+   "wallMs": 2294.998208,
+   "ms": 2294.612081,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 231.662291,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #262\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1232.182875,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "secret1",
+      "--identifier",
+      "password",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 475.802166,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@b73b63cc\n~3|secureTextField|password|••••\n!flow 32 steps recorded; save with: rocketsim flow save --name <name> --last 32\n",
+     "chars": 123,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 315.279041,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca\n+8|staticText|Welcome, gary@example.com\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 39.685708,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #265 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 181,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 7,
+   "ok": true,
+   "error": null,
+   "wallMs": 2293.656,
+   "ms": 2293.2941260000002,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 235.646834,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #271\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1223.434917,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "secret1",
+      "--identifier",
+      "password",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 474.466333,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@b73b63cc\n~3|secureTextField|password|••••\n",
+     "chars": 43,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 318.416333,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca\n+8|staticText|Welcome, gary@example.com\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 41.329709,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #274 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 161,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 8,
+   "ok": true,
+   "error": null,
+   "wallMs": 2250.491833,
+   "ms": 2250.13604,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 216.425417,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #280\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1201.295041,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "secret1",
+      "--identifier",
+      "password",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 471.160041,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@b73b63cc\n~3|secureTextField|password|••••\n",
+     "chars": 43,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 321.89225,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca\n+8|staticText|Welcome, gary@example.com\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 39.363291,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #283 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 161,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow",
+   "i": 9,
+   "ok": true,
+   "error": null,
+   "wallMs": 2326.044833,
+   "ms": 2325.666124,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 257.784458,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #287\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "gary@example.com",
+      "--identifier",
+      "email",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 1205.809292,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@f4c70efa\n~2|textField|email|gary@example.com\n",
+     "chars": 46,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "type",
+      "secret1",
+      "--identifier",
+      "password",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 501.522958,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@b73b63cc\n~3|secureTextField|password|••••\n!flow 35 steps recorded; save with: rocketsim flow save --name <name> --last 35\n",
+     "chars": 123,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim interact",
+     "args": [
+      "interact",
+      "tap",
+      "--identifier",
+      "signIn",
+      "--screen",
+      "latest",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 320.42575,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca\n+8|staticText|Welcome, gary@example.com\n",
+     "chars": 50,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 40.123666,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #290 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 181,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 5
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 0,
+   "ok": true,
+   "error": null,
+   "wallMs": 2112.365083,
+   "ms": 2111.9171669999996,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 249.996125,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #296\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim do",
+     "args": [
+      "do",
+      "--refresh-policy",
+      "smart",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "--step",
+      "interact type 'gary@example.com' --identifier email --screen latest",
+      "--step",
+      "interact type 'secret1' --identifier password --screen latest",
+      "--step",
+      "interact tap --identifier signIn --screen latest"
+     ],
+     "ms": 1821.63475,
+     "isError": false,
+     "exitCode": 0,
+     "text": "1: @f4c70efa\n~2|textField|email|gary@example.com\n2: ?\n3: @705fb9ca\n+8|staticText|Welcome, gary@example.com\n~3|secureTextField|password|••••\n",
+     "chars": 140,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 40.286292,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #300 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 160,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 1,
+   "ok": true,
+   "error": null,
+   "wallMs": 2069.180208,
+   "ms": 2068.944791,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 214.663458,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #306\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim do",
+     "args": [
+      "do",
+      "--refresh-policy",
+      "smart",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "--step",
+      "interact type 'gary@example.com' --identifier email --screen latest",
+      "--step",
+      "interact type 'secret1' --identifier password --screen latest",
+      "--step",
+      "interact tap --identifier signIn --screen latest"
+     ],
+     "ms": 1817.721875,
+     "isError": false,
+     "exitCode": 0,
+     "text": "1: @f4c70efa\n~2|textField|email|gary@example.com\n2: ?\n3: @705fb9ca\n+8|staticText|Welcome, gary@example.com\n~3|secureTextField|password|••••\n",
+     "chars": 140,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 36.559458,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #310 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 160,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 2,
+   "ok": true,
+   "error": null,
+   "wallMs": 2452.035458,
+   "ms": 2451.8052089999996,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 241.693625,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #316\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim do",
+     "args": [
+      "do",
+      "--refresh-policy",
+      "smart",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "--step",
+      "interact type 'gary@example.com' --identifier email --screen latest",
+      "--step",
+      "interact type 'secret1' --identifier password --screen latest",
+      "--step",
+      "interact tap --identifier signIn --screen latest"
+     ],
+     "ms": 2167.836875,
+     "isError": false,
+     "exitCode": 0,
+     "text": "1: @f4c70efa\n~2|textField|email|gary@example.com\n2: ?\n3: @705fb9ca\n+8|staticText|Welcome, gary@example.com\n~3|secureTextField|password|••••\n",
+     "chars": 140,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 42.274709,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #320 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 160,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 3,
+   "ok": true,
+   "error": null,
+   "wallMs": 2136.47325,
+   "ms": 2136.148083,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 300.5555,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #326\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim do",
+     "args": [
+      "do",
+      "--refresh-policy",
+      "smart",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "--step",
+      "interact type 'gary@example.com' --identifier email --screen latest",
+      "--step",
+      "interact type 'secret1' --identifier password --screen latest",
+      "--step",
+      "interact tap --identifier signIn --screen latest"
+     ],
+     "ms": 1795.0295,
+     "isError": false,
+     "exitCode": 0,
+     "text": "1: @f4c70efa\n~2|textField|email|gary@example.com\n2: ?\n3: @705fb9ca\n+8|staticText|Welcome, gary@example.com\n~3|secureTextField|password|••••\n",
+     "chars": 140,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 40.563083,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #330 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 160,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 4,
+   "ok": true,
+   "error": null,
+   "wallMs": 2049.479792,
+   "ms": 2049.297959,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 241.671125,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #336\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim do",
+     "args": [
+      "do",
+      "--refresh-policy",
+      "smart",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "--step",
+      "interact type 'gary@example.com' --identifier email --screen latest",
+      "--step",
+      "interact type 'secret1' --identifier password --screen latest",
+      "--step",
+      "interact tap --identifier signIn --screen latest"
+     ],
+     "ms": 1771.541709,
+     "isError": false,
+     "exitCode": 0,
+     "text": "1: @f4c70efa\n~2|textField|email|gary@example.com\n2: ?\n3: @705fb9ca\n+8|staticText|Welcome, gary@example.com\n~3|secureTextField|password|••••\n",
+     "chars": 140,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 36.085125,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #340 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 160,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 5,
+   "ok": true,
+   "error": null,
+   "wallMs": 2064.731458,
+   "ms": 2064.499749,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 236.686458,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #346\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim do",
+     "args": [
+      "do",
+      "--refresh-policy",
+      "smart",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "--step",
+      "interact type 'gary@example.com' --identifier email --screen latest",
+      "--step",
+      "interact type 'secret1' --identifier password --screen latest",
+      "--step",
+      "interact tap --identifier signIn --screen latest"
+     ],
+     "ms": 1787.647041,
+     "isError": false,
+     "exitCode": 0,
+     "text": "1: @f4c70efa\n~2|textField|email|gary@example.com\n2: ?\n3: @705fb9ca\n+8|staticText|Welcome, gary@example.com\n~3|secureTextField|password|••••\n",
+     "chars": 140,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 40.16625,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #350 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 160,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 6,
+   "ok": true,
+   "error": null,
+   "wallMs": 2093.891417,
+   "ms": 2093.6369999999997,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 242.870167,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #356\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim do",
+     "args": [
+      "do",
+      "--refresh-policy",
+      "smart",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "--step",
+      "interact type 'gary@example.com' --identifier email --screen latest",
+      "--step",
+      "interact type 'secret1' --identifier password --screen latest",
+      "--step",
+      "interact tap --identifier signIn --screen latest"
+     ],
+     "ms": 1810.659958,
+     "isError": false,
+     "exitCode": 0,
+     "text": "1: @f4c70efa\n~2|textField|email|gary@example.com\n2: ?\n3: @705fb9ca\n+8|staticText|Welcome, gary@example.com\n~3|secureTextField|password|••••\n",
+     "chars": 140,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 40.106875,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #360 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 160,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 7,
+   "ok": true,
+   "error": null,
+   "wallMs": 2079.789,
+   "ms": 2079.575167,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 238.224834,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #366\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim do",
+     "args": [
+      "do",
+      "--refresh-policy",
+      "smart",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "--step",
+      "interact type 'gary@example.com' --identifier email --screen latest",
+      "--step",
+      "interact type 'secret1' --identifier password --screen latest",
+      "--step",
+      "interact tap --identifier signIn --screen latest"
+     ],
+     "ms": 1814.684833,
+     "isError": false,
+     "exitCode": 0,
+     "text": "1: @f4c70efa\n~2|textField|email|gary@example.com\n2: ?\n3: @705fb9ca\n+8|staticText|Welcome, gary@example.com\n~3|secureTextField|password|••••\n",
+     "chars": 140,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 26.6655,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #370 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 160,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 8,
+   "ok": true,
+   "error": null,
+   "wallMs": 2057.101166,
+   "ms": 2056.876667,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 234.513834,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #376\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim do",
+     "args": [
+      "do",
+      "--refresh-policy",
+      "smart",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "--step",
+      "interact type 'gary@example.com' --identifier email --screen latest",
+      "--step",
+      "interact type 'secret1' --identifier password --screen latest",
+      "--step",
+      "interact tap --identifier signIn --screen latest"
+     ],
+     "ms": 1786.576375,
+     "isError": false,
+     "exitCode": 0,
+     "text": "1: @f4c70efa\n~2|textField|email|gary@example.com\n2: ?\n3: @705fb9ca\n+8|staticText|Welcome, gary@example.com\n~3|secureTextField|password|••••\n",
+     "chars": 140,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 35.786458,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #380 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 160,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  },
+  {
+   "op": "flow-batch",
+   "i": 9,
+   "ok": true,
+   "error": null,
+   "wallMs": 2019.982792,
+   "ms": 2019.8177070000002,
+   "calls": [
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "nav",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 202.581958,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@8d78db35 #386\n1|heading|Sign In\n2|textField|\n3|secureTextField|\n4|checkBox|Remember me\n6|checkBox|\n7|button|Sign In\n12|radioButton|Login\n13|radioButton|Items\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 202,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim do",
+     "args": [
+      "do",
+      "--refresh-policy",
+      "smart",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+      "--step",
+      "interact type 'gary@example.com' --identifier email --screen latest",
+      "--step",
+      "interact type 'secret1' --identifier password --screen latest",
+      "--step",
+      "interact tap --identifier signIn --screen latest"
+     ],
+     "ms": 1777.607958,
+     "isError": false,
+     "exitCode": 0,
+     "text": "1: @f4c70efa\n~2|textField|email|gary@example.com\n2: ?\n3: @705fb9ca\n+8|staticText|Welcome, gary@example.com\n~3|secureTextField|password|••••\n",
+     "chars": 140,
+     "images": [],
+     "stderrChars": 0
+    },
+    {
+     "kind": "cli",
+     "tool": "rocketsim elements",
+     "args": [
+      "elements",
+      "--agent",
+      "--agent-mode",
+      "act",
+      "--udid",
+      "191A1232-A829-476D-8E4A-E5CF184E2AA3"
+     ],
+     "ms": 39.627791,
+     "isError": false,
+     "exitCode": 0,
+     "text": "@705fb9ca #390 keyboard\n1|heading|Sign In||\n2|textField||gary@example.com|\n3|secureTextField||•••••••|\n4|checkBox|Remember me|0|\n5|staticText|Remember me||\n6|checkBox||0|\n7|button|Sign In||\n8|staticText|Welcome, gary@example.com||\n11|group|Toolbar||\n!identifier|2|email\n!identifier|3|password\n",
+     "chars": 293,
+     "images": [],
+     "stderrChars": 0
+    }
+   ],
+   "tokens": 160,
+   "verify": {
+    "sawWelcome": true,
+    "appSignedIn": true,
+    "calls": 3
+   }
+  }
+ ],
+ "condition": {
+  "deviceHubAsked": false,
+  "deviceHubRunning": false,
+  "simulator": "headless (simctl boot, no Device Hub)"
+ },
+ "environment": {
+  "date": "2026-12-22T16:57:16.903Z",
+  "macos": "27.3 (26C62)",
+  "hardware": {
+   "model": "Mac17,8",
+   "cpu": "Apple M5 Pro",
+   "cores": 18,
+   "memoryGB": 48
+  },
+  "xcode": "Xcode 27.3, Build version 27C47",
+  "node": "v26.15.1",
+  "simulator": {
+   "udid": "191A1232-A829-476D-8E4A-E5CF184E2AA3",
+   "name": "Bench iPhone 17 Pro",
+   "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+   "runtime": "iOS 27.3 (24C64)"
+  }
+ },
+ "version": "17.0.0 (346)",
+ "server": {
+  "toolCount": 0,
+  "definitionsChars": 0,
+  "instructionsChars": 0,
+  "note": "command line, no MCP server"
+ },
+ "leftoversKilled": [],
+ "finishedAt": "2026-12-22T17:02:17.003Z",
+ "mcpNotifications": 0,
+ "strayStdout": [],
+ "quick": {
+  "warmup": {
+   "n": 1,
+   "ok": 1,
+   "medianMs": 305.62625,
+   "p90Ms": 305.62625,
+   "medianTokens": 50
+  },
+  "read": {
+   "n": 20,
+   "ok": 20,
+   "medianMs": 25.432875,
+   "p90Ms": 28.498583,
+   "medianTokens": 50
+  },
+  "tap": {
+   "n": 20,
+   "ok": 20,
+   "medianMs": 288.5956255,
+   "p90Ms": 298.717292,
+   "medianTokens": 13
+  },
+  "type": {
+   "n": 10,
+   "ok": 10,
+   "medianMs": 1202.6234789999999,
+   "p90Ms": 1215.886083,
+   "medianTokens": 12
+  },
+  "flow": {
+   "n": 10,
+   "ok": 10,
+   "medianMs": 2290.8204795,
+   "p90Ms": 2315.4846249999996,
+   "medianTokens": 161
+  },
+  "flowBatch": {
+   "n": 10,
+   "ok": 10,
+   "medianMs": 2074.259979,
+   "p90Ms": 2136.148083,
+   "medianTokens": 160
+  }
+ },
+ "conditionAtEnd": {
+  "deviceHubRunning": false
+ }
+}

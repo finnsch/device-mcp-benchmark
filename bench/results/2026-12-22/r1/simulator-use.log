@@ -1,0 +1,78 @@
+[simulator-use] rebooting the Simulator
+[simulator-use] condition {"deviceHubAsked":false,"deviceHubRunning":false,"simulator":"headless (simctl boot, no Device Hub)"}
+[simulator-use] version 0.19.9
+[simulator-use] server: 12 tools, 8675 chars of definitions, 1519 chars of instructions
+[simulator-use] setup: ok 225 ms, 28 tok
+[simulator-use] warmup: ok 1227 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #0: ok 71 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #1: ok 69 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #2: ok 69 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #3: ok 70 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #4: ok 70 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #5: ok 282 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #6: ok 72 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #7: ok 69 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #8: ok 69 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #9: ok 71 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #10: ok 69 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #11: ok 68 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #12: ok 69 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #13: ok 68 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #14: ok 68 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #15: ok 68 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #16: ok 70 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #17: ok 69 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #18: ok 68 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] read #19: ok 68 ms, 72 tok {"sawSignIn":true,"sawEmail":true}
+[simulator-use] tap #0: ok 374 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #1: ok 431 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #2: ok 344 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #3: ok 655 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #4: ok 366 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #5: ok 661 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #6: ok 360 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #7: ok 356 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #8: ok 432 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #9: ok 369 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #10: ok 437 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #11: ok 357 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #12: ok 628 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #13: ok 357 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #14: ok 364 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #15: ok 428 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #16: ok 354 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #17: ok 633 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #18: ok 359 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] tap #19: ok 659 ms, 17 tok {"appSawTap":true,"reportsChange":true,"returnsImage":false}
+[simulator-use] type #0: ok 1269 ms, 14 tok {"fieldShowsText":true}
+[simulator-use] type #1: ok 663 ms, 14 tok {"fieldShowsText":true}
+[simulator-use] type #2: ok 659 ms, 14 tok {"fieldShowsText":true}
+[simulator-use] type #3: ok 658 ms, 14 tok {"fieldShowsText":true}
+[simulator-use] type #4: ok 638 ms, 14 tok {"fieldShowsText":true}
+[simulator-use] type #5: ok 640 ms, 14 tok {"fieldShowsText":true}
+[simulator-use] type #6: ok 634 ms, 14 tok {"fieldShowsText":true}
+[simulator-use] type #7: ok 627 ms, 14 tok {"fieldShowsText":true}
+[simulator-use] type #8: ok 640 ms, 14 tok {"fieldShowsText":true}
+[simulator-use] type #9: ok 657 ms, 14 tok {"fieldShowsText":true}
+[simulator-use] flow #0: ok 1904 ms, 194 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[simulator-use] flow #1: ok 2452 ms, 194 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[simulator-use] flow #2: ok 2767 ms, 194 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[simulator-use] flow #3: ok 2134 ms, 194 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[simulator-use] flow #4: ok 2278 ms, 194 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[simulator-use] flow #5: ok 2083 ms, 194 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[simulator-use] flow #6: ok 2280 ms, 194 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[simulator-use] flow #7: ok 2061 ms, 194 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[simulator-use] flow #8: ok 2082 ms, 194 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[simulator-use] flow #9: ok 1905 ms, 194 tok {"sawWelcome":true,"appSignedIn":true,"calls":5}
+[simulator-use] flow-batch #0: ok 1489 ms, 179 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[simulator-use] flow-batch #1: ok 1285 ms, 179 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[simulator-use] flow-batch #2: ok 1906 ms, 179 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[simulator-use] flow-batch #3: ok 1268 ms, 179 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[simulator-use] flow-batch #4: ok 1581 ms, 179 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[simulator-use] flow-batch #5: ok 1314 ms, 179 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[simulator-use] flow-batch #6: ok 1590 ms, 179 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[simulator-use] flow-batch #7: ok 1307 ms, 179 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[simulator-use] flow-batch #8: ok 1874 ms, 179 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[simulator-use] flow-batch #9: ok 1343 ms, 179 tok {"sawWelcome":true,"appSignedIn":true,"calls":3}
+[simulator-use] quick {"warmup":{"n":1,"ok":1,"medianMs":1226.983042,"p90Ms":1226.983042,"medianTokens":72},"read":{"n":20,"ok":20,"medianMs":69.08360400000001,"p90Ms":70.809875,"medianTokens":72},"tap":{"n":20,"ok":20,"medianMs":371.6520415,"p90Ms":654.623042,"medianTokens":17},"type":{"n":10,"ok":10,"medianMs":648.811458,"p90Ms":662.981917,"medianTokens":14},"flow":{"n":10,"ok":10,"medianMs":2108.8682719999997,"p90Ms":2452.04525,"medianTokens":194},"flowBatch":{"n":10,"ok":10,"medianMs":1415.726854,"p90Ms":1873.6792919999998,"medianTokens":179}}
+[simulator-use] wrote bench/results/2026-12-22/r1/simulator-use.json
