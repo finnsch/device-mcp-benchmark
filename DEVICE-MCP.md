@@ -4,6 +4,8 @@ This repository is a copy of [NoMac-app/simulator-use](https://github.com/NoMac-
 
 Changes to the harness: `bench/tools/device-mcp.mjs`, `bench/device-mcp/`, two result folders, and a switch in `bench/run.mjs` (`BENCH_KEEP_MCPBRIDGE=1`) that spares other `mcpbridge` processes. It was off for the main run and on for the extra run.
 
+> **All tests ran on an iOS Simulator, not on a real device.**
+
 ## Result
 
 Median of three rounds, with the range across rounds in brackets.
@@ -38,7 +40,7 @@ The adapter asks Device MCP to report what changed after each action. To see wha
 
 - **Taps become as fast as simulator-use's** (0.39 s), still behind RocketSim (0.29 s). The answer then no longer says what the tap did.
 - **Part of the saving comes back in the next read**, which took about 0.56 s longer. The reason was not checked.
-- **Sign-in does not get clearly faster.** The ranges overlap. Filling the two fields takes most of the time, about 7 s of 11.5 s.
+- **Sign-in does not get clearly faster.** The ranges overlap. Filling the two fields takes most of the time, about 8.3 s of 11.5 s.
 - All sign-ins and taps worked in all four rounds.
 - Run with `DEVICE_MCP_THEN=none`, `BENCH_KEEP_MCPBRIDGE=1` (other sessions' `mcpbridge` processes stayed alive) and RocketSim closed. Raw results: `bench/results/2026-12-22-then/`. Token counts here are rounded from the raw answers and can differ by a few from the main table.
 
@@ -84,7 +86,7 @@ Measured on December 23 with `bench/device-mcp/timing.mjs`. Median of 5 MCP tool
 
 ## Limits
 
-- **One screen with five elements.** Larger screens, real devices, Android and the number of steps an agent needs are not covered.
+- **One screen with five elements.** Larger screens and the number of steps an agent needs are not covered.
 - **Tokens are characters divided by 4**, not counted by a model.
 - **Device MCP's 6 ms read is for an unchanged screen.** Its first read in a row took about 0.15 s and the later ones a few milliseconds. Quote the read after a relaunch instead.
 - **Tool list tokens are an upper limit.** Claude Code can load tool definitions on demand. RocketSim has no tool list, but agents load its skill file, about 6,900 tokens, which the harness doesn't count.
