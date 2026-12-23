@@ -1,0 +1,23 @@
+Device MCP 1.16.0, iOS Simulator, 2026-12-23. Median of 5 calls, then every call in ms.
+
+tap                                                      0.07 s  [68, 70, 72, 66, 89]
+type_text, 1 character, focused 4 s                      1.07 s  [1118, 1057, 1015, 1134, 1074]
+type_text, 16 characters, focused 4 s                    1.50 s  [1502, 1499, 1509, 1520, 1504]
+type_text, 64 characters, focused 4 s                    2.77 s  [2754, 2774, 2772, 2785, 2755]
+fill, empty text                                         2.25 s  [2274, 2247, 2193, 2171, 2251]
+fill, 1 character                                        3.60 s  [3603, 4621, 3606, 3583, 3591]
+fill, 16 characters                                      3.97 s  [3880, 4012, 3978, 3944, 3971]
+fill, 16 characters, field already focused 4 s           3.90 s  [3895, 3875, 3923, 3908, 3859]
+
+type_text, 1 character, by what came before it
+focused, 4 s idle, tap on empty space                    2.11 s  [2161, 2109, 2100, 2144, 2112]
+focused, 4 s idle, tap on the same field                 4.14 s  [4175, 4244, 4085, 4142, 4118]
+right after another type_text                            2.50 s  [2513, 2495, 2495, 2487, 2581]
+
+type_text, 1 character, after a pause following the focusing tap
+pause 0 ms                                               3.31 s  [3300, 3272, 3308, 3343, 3315]
+pause 250 ms                                             3.08 s  [3100, 3082, 3080, 3068, 3054]
+pause 500 ms                                             2.85 s  [2888, 2857, 2841, 2854, 2737]
+pause 1000 ms                                            2.31 s  [2378, 2307, 2332, 2288, 2266]
+pause 2000 ms                                            1.75 s  [1714, 1675, 1789, 1777, 1749]
+pause 4000 ms                                            1.07 s  [1029, 1080, 1076, 1069, 1069]

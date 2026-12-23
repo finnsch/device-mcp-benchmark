@@ -35,11 +35,12 @@ async function time(label, prepare, tool, args) {
     ms.push(r.ms);
     if (r.isError) { errors++; console.error(text(r).slice(0, 200)); }
   }
-  console.log(label.padEnd(56), `${(median(ms) / 1000).toFixed(2)} s${errors ? `  (${errors} errors)` : ""}`);
+  console.log(label.padEnd(56), `${(median(ms) / 1000).toFixed(2)} s  [${ms.map(Math.round).join(", ")}]${errors ? `  (${errors} errors)` : ""}`);
 }
 
 const address = "gary@example.com";
-console.log("Median of 5 calls\n");
+const version = execFileSync("/usr/bin/defaults", ["read", "/Applications/Device MCP.app/Contents/Info.plist", "CFBundleShortVersionString"], { encoding: "utf8" }).trim();
+console.log(`Device MCP ${version}, iOS Simulator, ${new Date().toISOString().slice(0, 10)}. Median of 5 calls, then every call in ms.\n`);
 await time("tap", reset, "tap", { x: 201, y: 194 });
 await time("type_text, 1 character, focused 4 s", focused, "type_text", { text: "a" });
 await time("type_text, 16 characters, focused 4 s", focused, "type_text", { text: address });
@@ -47,6 +48,7 @@ await time("type_text, 64 characters, focused 4 s", focused, "type_text", { text
 await time("fill, empty text", reset, "fill", { field: "email", text: "" });
 await time("fill, 1 character", reset, "fill", { field: "email", text: "a" });
 await time("fill, 16 characters", reset, "fill", { field: "email", text: address });
+await time("fill, 16 characters, field already focused 4 s", focused, "fill", { field: "email", text: address });
 
 console.log("\ntype_text, 1 character, by what came before it");
 await time("focused, 4 s idle, tap on empty space", async () => { await focused(); await emptySpace(); }, "type_text", { text: "a" });

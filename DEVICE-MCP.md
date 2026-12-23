@@ -2,7 +2,7 @@
 
 This repository is a copy of [NoMac-app/simulator-use](https://github.com/NoMac-app/simulator-use) (MIT) at commit `d75ef5e`, with an adapter for [Device MCP](https://github.com/ProxymanApp/device-mcp-issues-tracker) and the results of one comparison run. It is not affiliated with either project.
 
-Changes to the harness: `bench/tools/device-mcp.mjs`, `bench/device-mcp/`, two result folders, and a switch in `bench/run.mjs` (`BENCH_KEEP_MCPBRIDGE=1`) that spares other `mcpbridge` processes. It was off for the main run and on for the extra run.
+Changes to the harness: `bench/tools/device-mcp.mjs`, `bench/device-mcp/`, three result folders, and a switch in `bench/run.mjs` (`BENCH_KEEP_MCPBRIDGE=1`) that spares other `mcpbridge` processes. It was off for the main run and on for the extra run.
 
 > **All tests ran on an iOS Simulator, not on a real device.**
 
@@ -67,20 +67,21 @@ RocketSim describes its own use of this harness in [its article](https://www.roc
 
 ## Where Device MCP's typing time goes
 
-Measured on December 23 with `bench/device-mcp/timing.mjs`. Median of 5 MCP tool calls.
+Measured on December 23 with `bench/device-mcp/timing.mjs`. Median of 5 MCP tool calls. Full output, with every call: `bench/results/2026-12-23-timing/timing.txt`.
 
 | Call | Time |
 | --- | --- |
 | `tap` | 0.07 s |
 | `type_text`, 1 character, field focused and idle | 1.1 s |
-| `fill`, empty text on an empty field | 2.2 s |
+| `fill`, empty text on an empty field | 2.3 s |
 | `fill`, 16 characters | 4.0 s |
+| `fill`, 16 characters, field already focused | 3.9 s |
 
 | Pause after the tap that focuses the field | `type_text` | Pause + call |
 | --- | --- | --- |
-| 0 s | 3.40 s | 3.40 s |
-| 0.5 s | 2.81 s | 3.31 s |
-| 1 s | 2.33 s | 3.33 s |
+| 0 s | 3.31 s | 3.31 s |
+| 0.5 s | 2.85 s | 3.35 s |
+| 1 s | 2.31 s | 3.31 s |
 | 2 s | 1.75 s | 3.75 s |
 | 4 s | 1.07 s | 5.07 s |
 
